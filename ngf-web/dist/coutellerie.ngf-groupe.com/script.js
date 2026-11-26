@@ -7,6 +7,300 @@ const WHATSAPP_ACHAT = "221784297085";
 const catalogueProduits = {
     suisses: [
         {
+            nom: "Victorinox SwissChamp",
+            reference: "1.6795",
+            prix: "60 000 FCFA",
+            images: [
+                "photos/swisschamp.jpg",
+                "photos/swisschamp-detail-1.jpg",
+                "photos/swisschamp-detail-2.jpg"
+            ],
+            description: "Lorsque vous entendez parler du couteau suisse, il y a fort à parier que vous pensiez d’abord à notre légendaire couteau d’officier original. Désormais, la légende se poursuit avec le couteau de poche SwissChamp. C’est le couteau de poche par excellence, avec non moins de 33 fonctions pour des possibilités illimitées. Où que vous soyez, quelles que soient les circonstances, tout peut s’arranger avec le SwissChamp.",
+            caracteristiques: [
+                "33 fonctions",
+                "Couteau de poche de taille moyenne",
+                "Outils polyvalents pour toutes les situations",
+                "Fabrication suisse Victorinox"
+            ]
+        },
+        {
+            nom: "Victorinox Handyman",
+            reference: "1.3773",
+            prix: "45 000 FCFA",
+            images: [
+                "photos/handyman.jpg",
+                "photos/handyman-detail-1.jpg"
+            ],
+            description: "Lorsque vous entendez parler du couteau suisse, il y a fort à parier que vous pensiez d’abord à notre légendaire couteau d’officier original. Désormais, la légende se poursuit avec le couteau de poche Handyman. Si vous êtes bricoleur, vous savez que vos talents peuvent être mis à contribution à n’importe quel moment, où que vous soyez. Alors que ce soit pour les loisirs ou les travaux, gardez toujours votre Handyman à portée de main. Ses 24 fonctions vous permettent d’affronter toutes les situations.",
+            caracteristiques: [
+                "24 fonctions",
+                "Couteau de poche de taille moyenne",
+                "Outils pour les loisirs et les travaux",
+                "Fabrication suisse Victorinox"
+            ]
+        },
+        {
+            nom: "Victorinox Compact Red",
+            reference: "1.3405",
+            prix: "15 000 FCFA",
+            images: [
+                "photos/compact-red.jpg",
+                "photos/compact-red-detail-1.jpg"
+            ],
+            description: "Votre couteau d’officier en poche, vous êtes à la tête de plus d’un siècle de tradition Victorinox. Et c’est dans la continuité de ce savoir-faire unique que nous avons développé le couteau de poche Compact. Ce couteau de poche à la fois petit et léger vous surprendra par ses 15 fonctions. Avec le Compact en poche, vous serez prêt à affronter toutes les aventures du quotidien.",
+            caracteristiques: [
+                "15 fonctions",
+                "Couteau de poche compact et léger",
+                "Ciseaux de précision",
+                "Crochet multi-usages",
+                "Outils essentiels du quotidien"
+            ]
+        },
+        {
+            nom: "Victorinox Climber Black",
+            reference: "1.3703.3",
+            prix: "20 000 FCFA",
+            image: "photos/climber-black.jpg",
+            description: "Avec 14 fonctions, parmi lesquelles des ciseaux de précision et un tire-bouchon très pratique, le couteau Climber de Victorinox se distingue par sa polyvalence et son design compact. Chaque outil est fabriqué avec toute la précision suisse pour venir à bout des bricolages du quotidien et des imprévus de la vie. Abordez chaque journée avec l’assurance d’être préparé(e) et prêt(e) à savourer de petites victoires en toutes circonstances.",
+            caracteristiques: [
+                "Grande lame et petite lame",
+                "Tire-bouchon",
+                "Ouvre-boîtes et tournevis 3 mm",
+                "Décapsuleur, tournevis 6 mm et dénudeur de fils électriques",
+                "Poinçon alésoir",
+                "Ciseaux",
+                "Crochet multi-usages",
+                "Anneau, pincettes et cure-dents"
+            ]
+        },
+        {
+            nom: "Couteau de l’armée suisse",
+            reference: "0.8461.MWCH",
+            prix: "25 000 FCFA",
+            images: [
+                "photos/armee-suisse.jpg",
+                "photos/armee-suisse-detail-1.jpg",
+                "photos/armee-suisse-detail-2.jpg"
+            ],
+            description: "Depuis plus d’un siècle, les soldats de l’armée suisse sont équipés de couteaux de poche Victorinox. La version actuelle de ce couteau est plus robuste, légère et fonctionnelle que jamais. Avec ses 10 fonctions et ses côtes bi-matière antidérapantes, ce couteau de poche de 111 millimètres est prêt à relever bien des défis. Un couteau pour toute une vie !",
+            caracteristiques: [
+                "Grande lame à tranchant denté",
+                "Ouvre-boîtes et tournevis 3 mm",
+                "Décapsuleur blocable et tournevis 7 mm",
+                "Dénudeur de fils électriques",
+                "Poinçon alésoir",
+                "Scie à bois",
+                "Tournevis Phillips 1/2",
+                "Anneau porte-clés"
+            ]
+        },
+        {
+            nom: "Victorinox SwissTool Spirit XC Plus",
+            reference: "3.0239.L",
+            prix: "100 000 FCFA",
+            images: [
+                "photos/swisstool-spirit-xc-plus.jpg",
+                "photos/swisstool-spirit-xc-plus-detail-1.jpg",
+                "photos/swisstool-spirit-xc-plus-detail-2.jpg",
+                "photos/swisstool-spirit-xc-plus-detail-3.jpg",
+                "photos/swisstool-spirit-xc-plus-detail-4.jpg"
+            ],
+            description: "Le Victorinox SwissTool Spirit XC Plus est le petit frère du SwissTool. Le Spirit offre 38 fonctions. La pince multifonction est entièrement faite en acier inoxydable poli. Le Spirit est livré dans un étui en cuir avec boucle ceinture. La fermeture velcro est très facile à utiliser. De quoi ranger et transporter cette pince multifonction en toute facilité. Les pinces multifonction Victorinox sont très pratiques car tous leurs outils sont accessibles sans avoir à ouvrir la pince. Une fois ouverts, tous les outils sont maintenus dans cette position par un mécanisme de verrouillage parfaitement ajusté.",
+            caracteristiques: [
+                "38 fonctions",
+                "Pince multifonction en acier inoxydable poli",
+                "Outils accessibles sans ouvrir la pince",
+                "Mécanisme de verrouillage ajusté",
+                "Étui en cuir avec boucle de ceinture",
+                "Clé à cliquet incluse"
+            ]
+        },
+        {
+            nom: "Victorinox Evolution 11 Red",
+            reference: "2.4803.E",
+            prix: "18 000 FCFA",
+            images: [
+                "photos/evolution-11-red.jpg",
+                "photos/evolution-11-red-detail-1.jpg",
+                "photos/evolution-11-red-detail-2.jpg"
+            ],
+            description: "Les couteaux de poche de la série Evolution ont tous les outils dont vous avez besoin pour vos aventures quotidiennes. Les outils sont organisés entre les plaquettes spécialement formées. Les plaquettes de manche sont conçues de sorte à offrir une prise en main adhérente et stable. Ce couteau est très facile, sûr et agréable à utiliser. Travaillez rapidement et facilement avec ce petit outil polyvalent que vous emportez toujours avec vous.",
+            caracteristiques: [
+                "Couteau de poche moyen",
+                "Manche ergonomique et adhérent",
+                "Outils organisés entre les plaquettes",
+                "Prise en main stable et sûre",
+                "Conçu pour les aventures quotidiennes"
+            ]
+        },
+        {
+            nom: "Victorinox Rescue Tool, LUM Yellow",
+            reference: "0.8623.MWN",
+            prix: "Prix sur demande",
+            images: [
+                "photos/rescue-tool.jpg",
+                "photos/rescue-tool-detail-1.jpg",
+                "photos/rescue-tool-detail-2.jpg"
+            ],
+            video: "photos/rescue-tool-demo.mp4",
+            description: "Nous avons collaboré pendant plusieurs années avec des sauveteurs professionnels pour mettre au point le couteau de poche Rescue Tool. Il est équipé d’un coupe-ceinture, d’un brise-vitre et d’une scie pour découper le verre feuilleté des pare-brise. Il est fourni dans un étui en nylon et tous ses outils sont spécialement conçus pour convenir aussi bien aux droitiers qu’aux gauchers. C’est le couteau dont on souhaite ne jamais avoir besoin. Mais, lorsque chaque seconde compte, vous pouvez compter sur le Rescue Tool.",
+            caracteristiques: [
+                "Grande lame à tranchant denté",
+                "Décapsuleur blocable",
+                "Dénudeur de fils électriques",
+                "Tournevis 7 mm et tournevis Phillips 1/2",
+                "Poinçon alésoir",
+                "Coupe-ceinture",
+                "Scie à verre feuilleté",
+                "Brise-vitre",
+                "Anneau, pincettes, cure-dents et cordon"
+            ]
+        },
+        {
+            nom: "Victorinox Pioneer Alox",
+            reference: "0.8201.26",
+            prix: "30 000 FCFA",
+            images: [
+                "photos/pioneer-alox.jpg",
+                "photos/pioneer-alox-detail-1.jpg"
+            ],
+            description: "Pour innover, il vous faut les bons outils. Le couteau Pioneer est l’outil idéal. Inspiré du couteau de soldat classique, cet outil multifonction élégant concentre toutes ses fonctions entre deux plaquettes Alox robustes. Agréable à utiliser, il procure une satisfaction encore plus grande une fois la tâche accomplie.",
+            caracteristiques: [
+                "Plaquettes Alox robustes",
+                "Grande lame",
+                "Ouvre-boîtes et décapsuleur",
+                "Tournevis et poinçon",
+                "Anneau porte-clés"
+            ]
+        },
+        {
+            nom: "Victorinox Pioneer X Alox, Édition Limitée 2019",
+            reference: "0.8201.L19",
+            prix: "Prix sur demande",
+            image: "photos/pioneer-x-gold-2019.jpg",
+            images: [
+                "photos/pioneer-x-gold-2019.jpg",
+                "photos/pioneer-x-gold-2019-collection.jpg"
+            ],
+            description: "Le Pioneer X est le tout premier couteau suisse de la série Pioneer à être équipé d'une paire de ciseaux de précision. Parfaits pour ouvrir des colis, couper des ficelles, détacher des articles et bien plus encore. Un outil supplémentaire pour un couteau de poche déjà très complet, avec une lame en acier polyvalente, un poinçon alésoir aiguisé et de nombreuses autres fonctions. Il conserve également le design intemporel, l'exceptionnelle résistance et la prise en main qui ont fait son succès.",
+            caracteristiques: [
+                "Ciseaux de précision",
+                "Lame en acier polyvalente",
+                "Poinçon alésoir aiguisé",
+                "Plaquettes Alox robustes et résistantes",
+                "Édition limitée 2019 · Fabriqué en Suisse"
+            ]
+        },
+        {
+            nom: "Victorinox Forester Red — Alpineer Grip",
+            reference: "0.8321.MWC",
+            prix: "25 000 FCFA",
+            image: "photos/forester-grip-red-main.jpg",
+            images: [
+                "photos/forester-grip-red-main.jpg",
+                "photos/forester-grip-red-detail.jpg"
+            ],
+            description: "Le Victorinox Alpineer Grip 0.8321.MWC est un couteau suisse simple conçu pour les randonneurs et les alpinistes. Son poids de seulement 75 grammes le rend très agréable à porter. L’Alpineer dispose d’une lame très aiguisée qui s’ouvre d’une seule main. Il contient également un tire-bouchon et offre ainsi tout ce dont vous avez besoin. Parfait pour un pique-nique ou une soirée autour d’un feu de camp. Cette version Grip est équipée de coques extra-adhérentes, légèrement plus caoutchouteuses que celles de l’Alpinist standard.",
+            caracteristiques: [
+                "Lame à ouverture à une main",
+                "Tire-bouchon",
+                "Coques Grip rouges et noires extra-adhérentes",
+                "Poids : 75 g",
+                "Conçu pour la randonnée et l’alpinisme"
+            ]
+        },
+        {
+            nom: "Victorinox Hunter XT",
+            reference: "0.8341.MC9",
+            prix: "35 000 FCFA",
+            image: "photos/hunter-xt-main.jpg",
+            images: [
+                "photos/hunter-xt-main.jpg",
+                "photos/hunter-xt-detail-1.jpg",
+                "photos/hunter-xt-detail-2.jpg"
+            ],
+            description: "Le couteau de poche Hunter a été spécialement conçu pour accompagner les chasseurs et les passionnés de plein air. Les trous ovales pour le pouce sur chaque lame permettent une ouverture à une main, tandis que le revêtement bi-composant des plaquettes assure une excellente prise en main. Grâce à la forme incurvée et à la pointe arrondie de sa lame spéciale à éviscérer, le gibier peut être préparé rapidement et facilement directement sur le terrain. Il établit une nouvelle référence en matière de couteaux de chasse.",
+            caracteristiques: [
+                "Grand couteau de poche à manche bi-composant",
+                "Lames à ouverture à une main",
+                "Lame spéciale à éviscérer à pointe arrondie",
+                "Plaquettes bi-composant pour une prise en main sûre",
+                "Conçu pour la chasse et les activités de plein air"
+            ]
+        },
+        {
+            nom: "Victorinox Coffret cadeau DUO",
+            reference: "1.8802",
+            prix: "70 000 FCFA",
+            image: "photos/duo-1.8802.jpg",
+            images: [
+                "photos/duo-1.8802.jpg",
+                "photos/duo-1.8802-detail.jpg"
+            ],
+            description: "Les couteaux suisses Victorinox sont réputés dans le monde entier depuis plus de 120 ans pour leur polyvalence. Le coffret cadeau DUO 1.8802 réunit deux couteaux suisses dans une présentation élégante. Les lames et les outils sont fabriqués avec la précision suisse qui a fait la réputation de la marque. Personnalisables avec le logo de votre entreprise, ils constituent un cadeau raffiné pour vos proches, vos collaborateurs et vos partenaires.",
+            caracteristiques: [
+                "Coffret cadeau DUO",
+                "Deux couteaux suisses Victorinox",
+                "Outils polyvalents pour le quotidien",
+                "Présentation cadeau élégante",
+                "Personnalisation avec logo sur demande"
+            ]
+        },
+        {
+            nom: "Victorinox Hercules Red",
+            reference: "0.9043",
+            prix: "36 000 FCFA",
+            image: "photos/hercules-red.jpg",
+            images: [
+                "photos/hercules-red.jpg",
+                "photos/hercules-red-detail.jpg"
+            ],
+            description: "Le couteau suisse Hercules est une véritable bête de travail. Avec 19 fonctionnalités réparties sur 12 pièces, il réunit les outils du parfait bricoleur : tournevis cruciformes, pince multifonctions avec serre-cosses et scie à bois. Sa grande lame en acier inoxydable se verrouille pour travailler avec précision et sécurité.",
+            caracteristiques: [
+                "19 fonctionnalités sur 12 pièces",
+                "Grande lame en acier inoxydable blocable",
+                "Pince multifonctions avec serre-cosses",
+                "Deux tournevis cruciformes et scie à bois",
+                "Tire-bouchon, ouvre-boîtes, décapsuleur et poinçon"
+            ]
+        },
+        {
+            nom: "Victorinox Hunter XS Grip Orange / Noir",
+            reference: "0.8331.MC9",
+            prix: "25 000 FCFA",
+            image: "photos/hunter-xs-0.8331.MC9.jpg",
+            images: [
+                "photos/hunter-xs-0.8331.MC9.jpg",
+                "photos/hunter-xs-0.8331.MC9-detail.jpg"
+            ],
+            description: "Le Victorinox Hunter XS Grip est un couteau suisse compact conçu pour la chasse et les activités de plein air. Son manche orange et noir offre une prise en main sûre, tandis que sa lame verrouillable et ses outils essentiels restent accessibles lorsque chaque geste compte.",
+            caracteristiques: [
+                "5 fonctions",
+                "Lame verrouillable",
+                "Ouverture pratique à une main",
+                "Manche Grip orange et noir antidérapant",
+                "Conçu pour la chasse et les activités outdoor"
+            ]
+        },
+        {
+            nom: "Victorinox SwissTool",
+            reference: "3.0323.N",
+            prix: "79 000 FCFA",
+            image: "photos/outil-suisse.jpg",
+            images: [
+                "photos/outil-suisse.jpg",
+                "photos/outil-suisse-detail.jpg"
+            ],
+            description: "Toute la fonctionnalité d’une boîte à outils dans un format léger et compact. Avec 26 fonctions et des outils de verrouillage, le Victorinox SwissTool vous accompagne à la maison, au bureau ou en pleine nature pour accomplir vos tâches rapidement et avec précision.",
+            caracteristiques: [
+                "26 fonctions intégrées",
+                "Outils multifonctions verrouillables",
+                "Construction robuste en acier inoxydable",
+                "Format compact et léger",
+                "Étui de transport inclus"
+            ]
+        },
+        {
             nom: "Victorinox Classic SD Rouge",
             reference: "0.6223",
             prix: "13 000 FCFA",
@@ -151,7 +445,7 @@ const catalogueProduits = {
         {
             nom: "Victorinox Climber Gold, Édition Limitée 2016",
             reference: "1.3703.T88",
-            prix: "40 000 FCFA",
+            prix: "Prix sur demande",
             image: "photos/1.3703.T88.jpg",
             images: [
                 "photos/1.3703.T88.jpg",
@@ -303,9 +597,174 @@ const catalogueProduits = {
                 "Anneau porte-clés pour un transport facile",
                 "Format compact et portable"
             ]
+        },
+        {
+            nom: "Victorinox Nomad Black",
+            reference: "0.8353.3",
+            prix: "15 000 FCFA",
+            images: [
+                "photos/nomad-black.jpg",
+                "photos/nomad-black-2.jpg"
+            ],
+            description: "Grand couteau de poche avec grande lame blocable. Les fonctions du couteau de poche Picknicker offrent un excellent compromis aux gens de la ville comme à ceux de la campagne. Sa légèreté vous permet de l'emporter partout avec vous. Tandis que grâce à sa robustesse, vous pouvez compter sur lui en toutes circonstances. Sa lame blocable est aussi résistante que tranchante. Peu importe où vos aventures vous mènent, gardez toujours votre Picknicker à portée de main.",
+            caracteristiques: [
+                "Grande lame blocable",
+                "Tire-bouchon",
+                "Ouvre-boîtes et tournevis",
+                "Décapsuleur",
+                "Manche noir Onyx"
+            ]
+        },
+        {
+            nom: "Victorinox Trailmaster Black",
+            reference: "0.8463.3",
+            prix: "17 000 FCFA",
+            images: [
+                "photos/trailmaster-black.jpg",
+                "photos/trailmaster-black-2.jpg"
+            ],
+            description: "Grand couteau de poche avec 12 fonctions. Une petite balade matinale peut vite se transformer en véritable aventure. Mais ce ne sera bientôt plus un problème avec le couteau de poche Trailmaster. Entre ses côtes robustes, vous trouverez 12 fonctions et toute l'aide dont vous aurez besoin pour relever les défis du quotidien. Une chose est sûre, vous pourrez compter sur lui.",
+            caracteristiques: [
+                "12 fonctions",
+                "Grande et petite lames",
+                "Scie à bois",
+                "Tire-bouchon",
+                "Manche noir Onyx"
+            ]
+        },
+        {
+            nom: "Victorinox Classic SD Camouflage",
+            reference: "0.6223.94",
+            prix: "15 000 FCFA",
+            image: "photos/classic-sd-camouflage.jpg",
+            description: "Petit couteau de poche avec ciseaux et tournevis. Tout a commencé avec le couteau d'officier suisse qui, un siècle plus tard, reste une icône en matière de fonctionnalité et d'élégance. Comme tous nos couteaux, le Classic est conçu pour durer toute une vie. Il offre à chacun toutes les fonctions indispensables pour ses aventures du quotidien dans un design à la fois élégant et intemporel.",
+            caracteristiques: [
+                "Petite lame",
+                "Ciseaux",
+                "Lime à ongles / tournevis",
+                "Cure-dents et pincette",
+                "Coloris camouflage"
+            ]
+        },
+        {
+            nom: "Victorinox Ranger Boatsman MW Grip",
+            reference: "0.9798.MWC8",
+            prix: "100 000 FCFA",
+            images: [
+                "photos/ranger-boatsman-mw-grip.jpg",
+                "photos/ranger-boatsman-mw-grip-2.jpg",
+                "photos/ranger-boatsman-mw-grip-3.jpg"
+            ],
+            video: "photos/ranger-boatsman-mw-grip-demo.mp4",
+            description: "Grand couteau de poche avec démanilleur. En tant qu'explorateur de la vie, vous savez bien que c'est le voyage qui compte, pas la destination. Immédiatement reconnaissable avec ses côtes jaunes et noires, le Ranger Boatsman MW Grip est le compagnon idéal de vos aventures en mer. Hissez la grand-voile et affrontez les vagues du quotidien, sachant que la réussite n'est pas loin. Ses côtes ergonomiques antidérapantes vous permettent aussi de garder le contrôle en toutes circonstances.",
+            caracteristiques: [
+                "Démanilleur intégré",
+                "Grande lame et scie",
+                "Tire-bouchon",
+                "Réglette graduée",
+                "Côtes MW Grip jaune et noir, antidérapantes"
+            ]
+        },
+        {
+            nom: "Victorinox Ranger Wood 55",
+            reference: "0.9561.63",
+            prix: "65 000 FCFA",
+            images: [
+                "photos/ranger-wood-55.jpg",
+                "photos/ranger-wood-55-detail-1.jpg",
+                "photos/ranger-wood-55-detail-2.jpg"
+            ],
+            description: "Grand couteau de poche avec d'élégantes côtes en bois. Le Ranger 55 Wood dispose de nombreuses fonctions toutes plus utiles les unes que les autres. Il comprend notamment une scie à bois et une grande lame blocable. Mais il se distingue surtout par ses élégantes côtes en bois de noyer. C'est d'ailleurs probablement la première chose que vous remarquerez, avant d'être bluffé par ses nombreuses fonctions.",
+            caracteristiques: [
+                "Grande lame blocable",
+                "Scie à bois",
+                "Tire-bouchon",
+                "Décapsuleur",
+                "Côtes en bois de noyer véritable",
+                "Red Dot Design Award 2015"
+            ]
+        },
+        {
+            nom: "Victorinox Nail Clip 580 Red",
+            reference: "0.6463",
+            prix: "18 000 FCFA",
+            image: "photos/nail-clip-580-red.jpg",
+            description: "Petit couteau de poche avec coupe-ongles. Profitez d'un outil multifonctions aussi affûté que votre style. Comme chaque couteau de poche Victorinox, le Nail Clip 580 compact vous suivra partout, dans la nature comme au bureau. Grâce à son mécanisme de fermeture, il assurera autant la protection de vos doigts que la propreté de vos ongles.",
+            caracteristiques: [
+                "Coupe-ongles à mécanisme de fermeture",
+                "Lame de poche",
+                "Lime à ongles et nettoie-ongles",
+                "Ciseaux",
+                "Format compact de poche",
+                "Red Dot Design Award 2016"
+            ]
+        },
+        {
+            nom: "Victorinox Picknicker Red",
+            reference: "0.8353",
+            prix: "15 000 FCFA",
+            image: "photos/picknicker-red.jpg",
+            description: "Grand couteau de poche avec grande lame blocable. Les fonctions du couteau de poche Picknicker offrent un excellent compromis aux gens de la ville comme à ceux de la campagne. Sa légèreté vous permet de l'emporter partout avec vous. Tandis que grâce à sa robustesse, vous pouvez compter sur lui en toutes circonstances. Sa lame blocable est aussi résistante que tranchante. Peu importe où vos aventures vous mènent, gardez toujours votre Picknicker à portée de main.",
+            caracteristiques: [
+                "Grande lame blocable",
+                "Tire-bouchon",
+                "Ouvre-boîtes et tournevis",
+                "Décapsuleur",
+                "Manche rouge"
+            ]
+        },
+        {
+            nom: "Victorinox Spartan Ecoline Red",
+            reference: "3.3603",
+            prix: "14 000 FCFA",
+            image: "photos/spartan-ecoline-red.jpg",
+            description: "Le couteau suisse Spartan Ecoline correspond au célèbre Victorinox Spartan, en version économique. Il est en tout point similaire, excepté la finition du manche : nylon rouge mat, là où le Spartan classique est rouge brillant. Il est proposé avec les 12 fonctions de base.",
+            caracteristiques: [
+                "12 fonctions de base",
+                "Grande et petite lames",
+                "Tire-bouchon",
+                "Ouvre-boîtes et tournevis",
+                "Décapsuleur et dénudeur de fils",
+                "Manche nylon rouge mat"
+            ]
+        },
+        {
+            nom: "Victorinox Waiter Red",
+            reference: "2.3303",
+            prix: "12 000 FCFA",
+            image: "photos/waiter-red.jpg",
+            description: "Couteau de poche de taille moyenne avec tire-bouchon. Nous portons un toast : à notre couteau d'officier original que nous avons spécialement revisité pour les amateurs de vin. Avec son tire-bouchon intégré, le couteau de poche Waiter est toujours prêt pour une dégustation. Rouge, blanc ou encore pétillant, le vin est toujours meilleur lorsque vous avez tous les accessoires pour le savourer.",
+            caracteristiques: [
+                "Tire-bouchon",
+                "Grande lame",
+                "Décapsuleur et tournevis",
+                "Dénudeur de fils électriques",
+                "Anneau porte-clés",
+                "Format moyen de poche"
+            ]
         }
     ],
     swiss_cards: [
+        {
+            "nom": "Victorinox SwissCard Nailcare Bleu glacier (Turquoise)",
+            "reference": "0.7240.T21",
+            "prix": "Prix sur demande",
+            "image": "photos/swisscard-nailcare-turquoise.jpg",
+            "images": [
+                        "photos/swisscard-nailcare-turquoise.jpg",
+                        "photos/swisscard-nailcare-turquoise-outils.jpg"
+            ],
+            "description": "Une trousse de soin et de dépannage au format carte, à glisser dans un portefeuille. Sa finition bleu glacier translucide révèle 13 fonctions pratiques, dont une lime à ongles en verre et des ciseaux. Un cadeau compact pour les collaborateurs, les clients et les partenaires.",
+            "caracteristiques": [
+                        "13 fonctions intégrées",
+                        "Lime à ongles en verre et ciseaux",
+                        "Loupe, pincettes et cure-dents",
+                        "Stylo bille pressurisé, épingle et tournevis",
+                        "Règles graduées en cm et en pouces",
+                        "Coloris bleu glacier translucide (turquoise)",
+                        "Fabriquée en Suisse"
+            ]
+},
         {
             nom: "Victorinox SwissCard Classic Sapphire (Bleu)",
             reference: "0.7122.T2",
@@ -383,7 +842,25 @@ const catalogueProduits = {
             ],
             description: "Couperet puissant à lame large de 18 cm pour hacher et trancher la viande avec efficacité. Disponible en version 320 g (5.4003.18) et 600 g (5.4003.19), ainsi qu'en version chinoise (5.4063.18) pour hacher, trancher et émincer avec précision."
         },
-        { nom: "Couteau à Découper Fibrox", reference: "5.2003.22", prix: "22 000 FCFA", image: "photos/5222.JPEG", description: "Couteau à découper à lame de 22 cm et manche Fibrox antidérapant, conçu pour trancher viandes et rôtis avec aisance." }
+        { nom: "Couteau à Découper Fibrox", reference: "5.2003.22", prix: "22 000 FCFA", image: "photos/5222.JPEG", description: "Couteau à découper à lame de 22 cm et manche Fibrox antidérapant, conçu pour trancher viandes et rôtis avec aisance." },
+        {
+            nom: "Victorinox Couteau à fileter Fibrox, lame flexible 18 cm",
+            reference: "5.3813.18BK",
+            prix: "15 000 FCFA",
+            image: "photos/couteau-filet-flexible.jpg",
+            images: [
+                "photos/couteau-filet-flexible.jpg",
+                "photos/couteau-filet-flexible-emballage.jpg"
+            ],
+            description: "Couteau à dénerver et à fileter Victorinox à lame super flexible de 18 cm et manche Fibrox noir. Sa lame à pointe centrée offre un contrôle précis pour fileter et dépouiller le poisson, tandis que le manche antidérapant assure une prise en main sûre.",
+            caracteristiques: [
+                "Lame super flexible de 18 cm",
+                "Manche noir Fibrox antidérapant",
+                "Pointe centrée pour les préparations délicates",
+                "Fabrication suisse",
+                "Compatible lave-vaisselle"
+            ]
+        }
     ],
     couteaux_cuisine: [
         {
@@ -413,9 +890,81 @@ const catalogueProduits = {
         { nom: "Couteau à Décorer", reference: "7.6054.3", prix: "Prix sur demande", image: "photos/7.6054.3.jpg", description: "Couteau à décorer à denture plate de 4 mm, lame de 8,5 cm. Idéal pour la présentation des fruits et légumes." },
         { nom: "Couteau à Décorer Forgé", reference: "7.6052 / 7.6053.3", prix: "Prix sur demande", image: "photos/7.6053.3.jpg", description: "Couteau à décorer forgé à denture profonde de 5 mm, lame de 11 cm. Manche bois lamellé (7.6052) ou synthétique sans rivets (7.6053.3)." },
         { nom: "Couteau à Huîtres, Manche Bois", reference: "7.6391 / 7.6392", prix: "Prix sur demande", image: "photos/7.6391.jpg", description: "Couteau à huîtres avec garde de protection. Manche en bois lamellé (7.6391) ou synthétique noir (7.6392)." },
-        { nom: "Couteau à Huîtres avec Garde", reference: "7.6393", prix: "Prix sur demande", image: "photos/7.6393.jpg", description: "Couteau à huîtres à lame inox robuste, garde de protection et manche synthétique antidérapant." }
+        { nom: "Couteau à Huîtres avec Garde", reference: "7.6393", prix: "Prix sur demande", image: "photos/7.6393.jpg", description: "Couteau à huîtres à lame inox robuste, garde de protection et manche synthétique antidérapant." },
+        {
+            nom: "Couteau à pain Victorinox, tranchant denté",
+            reference: "7.7123",
+            prix: "Prix sur demande",
+            images: [
+                "photos/couteau-pain-7.7123-02.jpg"
+            ],
+            description: "Grâce à une lame forgée, le couteau à pain, cet ustensile utilisé au quotidien, se mue en un outil d’une incroyable fiabilité. Rien n’y résiste en cuisine : aucune croûte n’est trop épaisse, aucune peau n’est trop dure ! Son tranchant denté et son équilibre parfait garantissent une précision remarquable à chaque utilisation. De plus, sa qualité supérieure lui confère une longévité exceptionnelle.",
+            caracteristiques: [
+                "Lame forgée",
+                "Tranchant denté pour les pains et les croûtes épaisses",
+                "Équilibre précis et coupe régulière",
+                "Conçu pour un usage quotidien en cuisine"
+            ]
+        },
+        {
+            nom: "Victorinox Grand Maître Steak Knife Serrated, 12 cm — Noir",
+            reference: "7.7203.12",
+            prix: "Prix sur demande",
+            image: "photos/couteau-steak-7.7203.12.jpg",
+            description: "Le couteau à steak Victorinox Grand Maître de 12 cm est un outil de cuisine performant. Conçu pour couper facilement les viandes, ce modèle affiche une élégance typique de la marque. Sa lame dentée en acier inoxydable offre une coupe précise, tandis que son manche en polyoxyméthylène garantit confort et durabilité lors de son utilisation quotidienne. Léger et élégant, ce couteau est aussi résistant à des températures allant jusqu’à 130 °C et se lave facilement en machine, ce qui en fait un choix judicieux pour toute cuisine.",
+            caracteristiques: [
+                "Lame dentée en acier inoxydable",
+                "Lame de 12 cm",
+                "Manche noir en polyoxyméthylène",
+                "Équilibre, confort et précision",
+                "Lavable au lave-vaisselle"
+            ],
+            dimensions: "Longueur de lame 12 cm · Manche noir · Fabriqué pour un usage quotidien"
+        }
     ],
     cuisine: [
+        {
+            "nom": "Victorinox Swiss Classic, Coffret de Cuisine 5 Pièces",
+            "reference": "6.7133.5G",
+            "prix": "Prix sur demande",
+            "image": "photos/swiss-classic-5-pieces-6.7133.5G.jpg",
+            "description": "Un coffret de cinq couteaux complémentaires pour les préparations du quotidien : éplucher, trancher, émincer et couper le pain. Les lames en acier inoxydable et les manches ergonomiques associent précision, confort et facilité d’entretien.",
+            "caracteristiques": [
+                        "5 couteaux complémentaires",
+                        "Lames en acier inoxydable, tranchants lisses et dentés",
+                        "Manches noirs ergonomiques",
+                        "Fabriqué en Suisse",
+                        "Compatible lave-vaisselle"
+            ]
+},
+        {
+            "nom": "Victorinox Swiss Modern, Ensemble de Table 12 Pièces Bleu",
+            "reference": "6.9096.12W2.12",
+            "prix": "Prix sur demande",
+            "image": "photos/swiss-modern-table-12-bleu.jpg",
+            "description": "Un ensemble de table pour six convives, composé de 6 couteaux à steak à lame dentée de 12 cm et de 6 fourchettes assorties. Les manches bleus aux lignes contemporaines apportent une touche élégante aux repas et aux réceptions.",
+            "caracteristiques": [
+                        "12 pièces : 6 couteaux et 6 fourchettes",
+                        "Lames dentées de 12 cm en acier inoxydable",
+                        "Manches synthétiques ergonomiques bleus",
+                        "Compatible lave-vaisselle",
+                        "Pour les réceptions et les cadeaux d’entreprise"
+            ]
+},
+        {
+            "nom": "Victorinox Swiss Modern, Ensemble de Table 24 Pièces Noir",
+            "reference": "6.9093.12W.24",
+            "prix": "Prix sur demande",
+            "image": "photos/swiss-modern-table-24-noir.jpg",
+            "description": "Un service de table complet pour six convives, réunissant 6 couteaux à steak à lame dentée de 12 cm, 6 fourchettes, 6 cuillères à soupe et 6 cuillères à café. Des manches noirs sobres et une présentation en coffret pour recevoir ou offrir.",
+            "caracteristiques": [
+                        "24 pièces pour 6 convives",
+                        "6 couteaux, 6 fourchettes, 6 cuillères à soupe et 6 cuillères à café",
+                        "Lames dentées de 12 cm en acier inoxydable",
+                        "Manches synthétiques noirs",
+                        "Compatible lave-vaisselle"
+            ]
+},
         {
             nom: "Bloc Porte-Couteaux Swiss Classic, 11 Pièces",
             reference: "6.7153.11",
@@ -531,8 +1080,6 @@ const catalogueProduits = {
         { nom: "Cisaille à Volaille «Victorinox»", reference: "7.6343", prix: "Prix sur demande", image: "photos/7.6343.jpg", description: "Cisaille à volaille en inox, longueur totale 25 cm. Ressort spiralé remplaçable (7.6343.11)." },
         { nom: "Cisaille à Volaille «Professional»", reference: "7.6344", prix: "Prix sur demande", image: "photos/7.6344.jpg", description: "Cisaille à volaille professionnelle en inox, longueur totale 25 cm." },
         { nom: "Cisaille à Volaille à Ressort Tampon", reference: "7.6345", prix: "Prix sur demande", image: "photos/7.6345.jpg", description: "Cisaille à volaille tout inox avec ressort tampon, longueur totale 25 cm." },
-        { nom: "Cisaille à Volaille Démontable", reference: "7.6350", prix: "Prix sur demande", image: "photos/7.6350.jpg", description: "Cisaille à volaille en inox, longueur totale 25 cm, facilement démontable pour le nettoyage." },
-        { nom: "Masticateur, Cisaille à Viande", reference: "7.6380", prix: "Prix sur demande", image: "photos/7.6380.jpg", description: "Cisaille hachoir à viande incurvée en inox, longueur totale 18 cm. Vis et ressort de rechange disponibles." },
         { nom: "Batte à Viande Inox", reference: "7.7305", prix: "Prix sur demande", image: "photos/7.7305.jpg", description: "Batte à viande professionnelle entièrement en inox, 1250 g. Pour attendrir et aplatir les viandes." },
         { nom: "Éplucheur à Pommes de Terre", reference: "5.0103 / 5.0101", prix: "Prix sur demande", image: "photos/5.0103.jpg", description: "Éplucheur à un tranchant pour droitier. Manche synthétique noir (5.0103) ou rouge (5.0101)." },
         { nom: "Éplucheur, Deux Tranchants", reference: "5.0203 / 5.0201", prix: "Prix sur demande", image: "photos/5.0203.jpg", description: "Éplucheur à double tranchant, manche synthétique noir ou rouge. Existe aussi en version dentée (5.0203.S / 5.0201.S)." },
@@ -545,8 +1092,6 @@ const catalogueProduits = {
         { nom: "Éplucheur Universel", reference: "7.6075", prix: "Prix sur demande", image: "photos/7.6075.jpg", description: "Éplucheur universel à lame pivotante inox, tranchant denté, double tranchant. Disponible en 6 coloris." },
         { nom: "Éplucheur, Tranchant Denté", reference: "7.6077", prix: "Prix sur demande", image: "photos/7.6077.jpg", description: "Éplucheur à lame inox dentée, double tranchant. Disponible en 6 coloris." },
         { nom: "Éplucheur à Tomates et Kiwis", reference: "7.6079", prix: "Prix sur demande", image: "photos/7.6079.jpg", description: "Éplucheur à lame pivotante inox dentée, double tranchant. Idéal pour les peaux fines (tomates, kiwis). 6 coloris." },
-        { nom: "Éplucheur Inox à Éjection", reference: "7.6074", prix: "Prix sur demande", image: "photos/7.6074.jpg", description: "Éplucheur tout inox qui rejette la peau vers l'arrière pendant l'épluchage." },
-        { nom: "Râpe à Fromage Inox", reference: "7.6076", prix: "Prix sur demande", image: "photos/7.6076.jpg", description: "Râpe à fromage compacte entièrement en inox." },
         { nom: "Mandoline «Handslicer» Complète", reference: "7.6078", prix: "Prix sur demande", image: "photos/7.6078.jpg", description: "Coupe-légumes complet avec 3 éléments en inox : trancheur double tranchant, julienne et râpe, plus porte-aliment de sécurité." },
         {
             nom: "Râpe de Cuisine, Gros Grain",
@@ -584,6 +1129,70 @@ const catalogueProduits = {
         
         
         
+        // Réintégré depuis l’ancien catalogue, disponibilité à confirmer.
+        {
+            "nom": "Cisaille à Volaille Démontable",
+            "reference": "7.6350",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6350.jpg",
+            "description": "Cisaille à volaille en inox, longueur totale 25 cm, facilement démontable pour le nettoyage."
+        },
+        {
+            "nom": "Masticateur, Cisaille à Viande",
+            "reference": "7.6380",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6380.jpg",
+            "description": "Cisaille hachoir à viande incurvée en inox, longueur totale 18 cm. Vis et ressort de rechange disponibles."
+        },
+        {
+            "nom": "Éplucheur Inox à Éjection",
+            "reference": "7.6074",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6074.jpg",
+            "description": "Éplucheur tout inox qui rejette la peau vers l'arrière pendant l'épluchage."
+        },
+        {
+            "nom": "Râpe à Fromage Inox",
+            "reference": "7.6076",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6076.jpg",
+            "description": "Râpe à fromage compacte entièrement en inox."
+        },
+        {
+            "nom": "Aiguille à Brider",
+            "reference": "7.7340 / 7.7342 / 7.7343",
+            "prix": "Prix sur demande",
+            "image": "photos/7.7340.jpg",
+            "description": "Aiguille à brider en inox : droite 18 cm (7.7340), droite 24 cm (7.7342) ou courbée 20 cm (7.7343)."
+        },
+        {
+            "nom": "Aiguille à Larder",
+            "reference": "7.7347 / 7.7348",
+            "prix": "Prix sur demande",
+            "image": "photos/7.7347.jpg",
+            "description": "Aiguille à larder courbée en inox : 16 cm (7.7347) ou 24 cm (7.7348)."
+        },
+        {
+            "nom": "Set de 10 Douilles Unies",
+            "reference": "7.6700",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6700.jpg",
+            "description": "Set de 10 douilles à pâtisserie unies en inox, tailles assorties."
+        },
+        {
+            "nom": "Set de 10 Douilles à Décorer",
+            "reference": "7.6750",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6750.jpg",
+            "description": "Set de 10 douilles cannelées en inox pour la décoration, tailles assorties."
+        },
+        {
+            "nom": "Poche à Douille 43 cm",
+            "reference": "7.6760",
+            "prix": "Prix sur demande",
+            "image": "photos/7.6760.jpg",
+            "description": "Poche à douille de 43 cm en coton enduit de polyuréthane, résistante à l'ébullition."
+        },
     ],
     accessoires: [
         {
@@ -605,6 +1214,45 @@ const catalogueProduits = {
                 "Sécurise le couteau contre les pertes",
                 "Design compact et léger",
                 "Fabriqué en Suisse 🇨🇭"
+            ]
+        },
+        {
+            nom: "Étui-ceinture cuir marron",
+            prix: "15 000 FCFA",
+            image: "photos/etui-ceinture-cuir-marron.jpg",
+            description: "L’étui-ceinture Victorinox est le parfait complément de votre couteau suisse. C’est le moyen le plus pratique de transporter et de protéger votre couteau tout en le gardant à portée de main. Ainsi, vous serez toujours paré pour relever les défis du quotidien. Mettez donc votre ceinture et soyez prêt à jouer les héros.",
+            caracteristiques: [
+                "Étui-ceinture avec passe-ceinture",
+                "Cuir marron, surpiqûres ton sur ton",
+                "Bouton-pression au médaillon Victorinox",
+                "Protège le couteau et le garde à portée de main",
+                "Se porte directement à la ceinture"
+            ]
+        },
+        {
+            nom: "Étui-ceinture cuir noir",
+            prix: "15 000 FCFA",
+            image: "photos/etui-ceinture-cuir-noir.jpg",
+            description: "L’étui-ceinture Victorinox est le parfait complément de votre couteau suisse. C’est le moyen le plus pratique de transporter et de protéger votre couteau tout en le gardant à portée de main. Ainsi, vous serez toujours paré pour relever les défis du quotidien. Mettez donc votre ceinture et soyez prêt à jouer les héros.",
+            caracteristiques: [
+                "Étui-ceinture avec passe-ceinture",
+                "Cuir noir, surpiqûres ton sur ton",
+                "Bouton-pression au médaillon Victorinox",
+                "Protège le couteau et le garde à portée de main",
+                "Se porte directement à la ceinture"
+            ]
+        },
+        {
+            nom: "Étui-ceinture nylon",
+            prix: "15 000 FCFA",
+            image: "photos/etui-ceinture-nylon.jpg",
+            description: "Les outils d’exception ont besoin d’une protection d’exception, comme les couteaux de cuisine et leurs blocs de rangement, ou les boussoles avec leur boîtier résistant à la chaleur, à la neige et à l’humidité. Notre étui-ceinture en Nylon offre un moyen sûr et astucieux de ranger son couteau de poche Victorinox partout où vous partirez en déplacement. Conçu pour protéger parfaitement vos outils préférés, avec rembourrage supplémentaire, sa couleur noire classique avec son rebord gris apporte aussi une touche supplémentaire d’élégance.",
+            caracteristiques: [
+                "Étui-ceinture avec passe-ceinture intégré",
+                "Nylon noir à rebord gris",
+                "Rembourrage supplémentaire de protection",
+                "Rangement sûr en déplacement",
+                "Bouton-pression au médaillon Victorinox"
             ]
         },
         {
@@ -645,11 +1293,103 @@ const catalogueProduits = {
             ],
             dimensions: "Deux disques en céramique · Pré-aiguisage + aiguisage de précision · Gauchers et droitiers"
         },
-        { nom: "Fusil de Ménage Rond", reference: "7.8003 / 7.8013 / 7.8033", prix: "Prix sur demande", image: "photos/7.8003.jpg", description: "Fusil de ménage rond, taille mi-fine. Longueurs disponibles : 18 cm (7.8003), 20 cm (7.8013) ou 23 cm (7.8033)." },
+        { nom: "Fusil de Ménage Rond", reference: "7.8003 / 7.8013 / 7.8033", prix: "15 000 FCFA", image: "photos/7.8003.jpg", description: "Fusil de ménage rond, taille mi-fine. Longueurs disponibles : 18 cm (7.8003), 20 cm (7.8013) ou 23 cm (7.8033)." },
         
-        { nom: "Fusil de Ménage Rond 20 cm", reference: "7.8213", prix: "Prix sur demande", image: "photos/7.8213.jpg", description: "Fusil de ménage rond de 20 cm, taille mi-fine, manche synthétique." },
+        { nom: "Fusil de Ménage Rond 20 cm", reference: "7.8213", prix: "21 000 FCFA", image: "photos/7.8213.jpg", description: "Fusil de ménage rond de 20 cm, taille mi-fine, manche synthétique." },
     
         
+        // Réintégré depuis l’ancien catalogue, disponibilité à confirmer.
+        {
+            "nom": "Fusil de Ménage Ovale, Manche Hêtre",
+            "reference": "7.8020",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8020.jpg",
+            "description": "Fusil de ménage ovale de 20 cm, taille mi-fine, manche en bois de hêtre."
+        },
+        {
+            "nom": "Fusil de Ménage, Manche Palissandre",
+            "reference": "7.8210",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8210.jpg",
+            "description": "Fusil de ménage rond de 20 cm, taille mi-fine, manche en palissandre."
+        },
+        {
+            "nom": "Fusil de Cuisine Rond 25 cm",
+            "reference": "7.8303",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8303.jpg",
+            "description": "Fusil de cuisine rond de 25 cm, taille mi-fine."
+        },
+        {
+            "nom": "Fusil de Cuisine Diamanté",
+            "reference": "7.8313 / 7.8323",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8323.jpg",
+            "description": "Fusil de cuisine ovale à revêtement diamant : 23 cm (7.8313) ou 26 cm (7.8323)."
+        },
+        {
+            "nom": "Fusil de Cuisine Diamanté 27 cm",
+            "reference": "7.8327",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8327.jpg",
+            "description": "Fusil de cuisine ovale de 27 cm à revêtement diamant."
+        },
+        {
+            "nom": "Fusil de Cuisine, Manche Hêtre 27 cm",
+            "reference": "7.8330 / 7.8340",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8330.jpg",
+            "description": "Fusil de cuisine de 27 cm, taille mi-fine, manche en hêtre. Rond (7.8330) ou ovale (7.8340)."
+        },
+        {
+            "nom": "Fusil de Cuisine 27 cm",
+            "reference": "7.8333 / 7.8343",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8333.jpg",
+            "description": "Fusil de cuisine de 27 cm, taille mi-fine. Rond (7.8333) ou ovale (7.8343)."
+        },
+        {
+            "nom": "Fusil de Cuisine Professionnel 27 cm",
+            "reference": "7.8403",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8403.jpg",
+            "description": "Fusil de cuisine rond de 27 cm, taille mi-fine, avec garde boule. Le même modèle que dans la mallette de chef."
+        },
+        {
+            "nom": "Fusil de Boucher 30 cm",
+            "reference": "7.8413 / 7.8423",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8413.jpg",
+            "description": "Fusil de boucher de 30 cm, taille mi-fine. Rond (7.8413) ou ovale (7.8423)."
+        },
+        {
+            "nom": "Fusil de Boucher Fin 30 cm",
+            "reference": "7.8513 / 7.8523",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8513.jpg",
+            "description": "Fusil de boucher de 30 cm, taille fine. Rond (7.8513) ou ovale (7.8523)."
+        },
+        {
+            "nom": "Fusil de Boucher, Manche Hêtre 30 cm",
+            "reference": "7.8620",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8620.jpg",
+            "description": "Fusil de boucher ovale de 30 cm, taille micro-fine, manche en bois de hêtre."
+        },
+        {
+            "nom": "Fusil de Boucher Micro-Fin 30 cm",
+            "reference": "7.8623",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8623.jpg",
+            "description": "Fusil de boucher ovale de 30 cm, taille micro-fine, manche synthétique."
+        },
+        {
+            "nom": "Aiguiseur Duo Céramique",
+            "reference": "7.8553",
+            "prix": "Prix sur demande",
+            "image": "photos/7.8553.jpg",
+            "description": "Aiguiseur rond à deux disques céramique : bleu grain 360 (dégrossissage) et blanc grain 1000 (finition). 26 cm."
+        },
     ]
 };
 
@@ -906,86 +1646,227 @@ function prixSurDemande(prod) {
     return !prod.prix || /sur demande/i.test(prod.prix);
 }
 
+// Prix en nombre, pour le tri. « 15 000 FCFA » → 15000.
+// Un produit sans tarif affiché part à l'infini : il se range après les autres.
+function prixNumerique(prod) {
+    if (prixSurDemande(prod)) return Infinity;
+    const chiffres = String(prod.prix).replace(/\D/g, '');
+    return chiffres ? parseInt(chiffres, 10) : Infinity;
+}
+
+// Du moins cher au plus cher, « prix sur demande » en dernier.
+// On compare sans soustraire : Infinity - Infinity donnerait NaN et
+// désordonnerait tous les produits sans tarif.
+function comparerPrix(a, b) {
+    const pa = prixNumerique(a);
+    const pb = prixNumerique(b);
+    if (pa === pb) return 0;
+    return pa < pb ? -1 : 1;
+}
+
 // Lien d'achat WhatsApp avec message pré-rempli
 function lienWhatsApp(prod) {
-    const msg = prixSurDemande(prod)
-        ? `Bonjour, je suis intéressé(e) par : ${prod.nom} (Réf. ${prod.reference}). Pouvez-vous m'indiquer son prix et sa disponibilité ?`
-        : `Bonjour, je suis intéressé(e) par : ${prod.nom} (Réf. ${prod.reference}), ${prod.prix}. Est-il disponible ?`;
-    return `https://wa.me/${WHATSAPP_ACHAT}?text=${encodeURIComponent(msg)}`;
+    const premierePhoto = (Array.isArray(prod.images) && prod.images[0]) || prod.image;
+    const message = [
+        'Bonjour l’équipe commerciale de Victorinox Sénégal by NGF,',
+        '',
+        'Je souhaite obtenir des informations et un devis pour le produit suivant :',
+        prod.nom,
+        prod.reference ? 'Référence : ' + prod.reference : '',
+        !prixSurDemande(prod) ? 'Prix affiché : ' + prod.prix : '',
+        prod.description || '',
+        premierePhoto ? 'Photo du produit : ' + new URL(premierePhoto, 'https://coutellerie.ngf-groupe.com/').href : '',
+        '',
+        'Pourriez-vous me confirmer le prix, la disponibilité et les délais de livraison ?',
+        '',
+        'Je vous remercie par avance pour votre retour.',
+        'Bien cordialement,'
+    ].filter((line, index, lines) => line || index === 1 || lines[index - 1]).join('\n');
+    return `https://wa.me/${WHATSAPP_ACHAT}?text=${encodeURIComponent(message)}`;
 }
 
 // =========================================
 // PAGE PRODUITS - AFFICHAGE & FICHE DÉTAIL
 // =========================================
+function creerCarteProduit(prod) {
+    const card = document.createElement('div');
+    card.className = 'product-card fade-up';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    const medias = getProductMedias(prod);
+    const thumb = medias.length ? (medias[0].poster || medias[0].src) : 'photos/logo.jpg';
+    const mediaCount = medias.length;
+    const hasVideo = medias.some(m => m.type === 'video');
+    const badge = mediaCount > 1
+        ? `<span class="product-media-badge">${hasVideo ? '<i class="fa-solid fa-video"></i> ' : '<i class="fa-solid fa-images"></i> '}${mediaCount}</span>`
+        : '';
+
+    card.innerHTML = `
+        <div class="product-img-wrap">
+            <img src="${thumb}" alt="${escapeHtml(prod.nom)}" loading="lazy" onerror="this.onerror=null;this.src='photos/logo.jpg'">
+            ${badge}
+        </div>
+        <h3 class="product-title">${escapeHtml(prod.nom)}</h3>
+        ${prod.reference ? `<p class="product-ref">Réf : ${escapeHtml(prod.reference)}</p>` : ''}
+        <div class="product-bottom">
+            <p class="product-price${prixSurDemande(prod) ? ' sur-demande' : ''}">${escapeHtml(prod.prix || 'Prix sur demande')}</p>
+            ${prod.prixNote ? `<p class="product-price-note">${escapeHtml(prod.prixNote)}</p>` : ''}
+            <span class="product-cta">Voir le produit <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+    `;
+
+    card.addEventListener('click', () => openProductModal(prod));
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProductModal(prod);
+        }
+    });
+
+    return card;
+}
+
 function initProductPage() {
     const container = document.getElementById('products-container');
     if (!container) return;
 
     const boutons = document.querySelectorAll('.cat-btn');
+    const champRecherche = document.getElementById('product-search');
+    const boutonEffacerRecherche = document.getElementById('clear-product-search');
+    const statutRecherche = document.getElementById('product-search-status');
+    let timerAffichage = null;
+
+    const nomsCategories = {
+        suisses: 'Couteaux suisses',
+        swiss_cards: 'Swiss Cards',
+        viande: 'Couteaux à viande',
+        couteaux_cuisine: 'Couteaux de cuisine',
+        cuisine: 'Cuisine & blocs',
+        accessoires: 'Accessoires'
+    };
 
     createProductModal();
 
-    function afficherProduits(categorie) {
+    function animerApparition() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        container.querySelectorAll('.fade-up').forEach(el => {
+            // Ce qui est déjà à l'écran s'affiche tout de suite : sinon
+            // l'observateur ne se déclenche jamais pour ces fiches, qui
+            // resteraient invisibles. Seul ce qui est plus bas patiente.
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+                el.classList.add('visible');
+            } else {
+                observer.observe(el);
+            }
+        });
+    }
+
+    function normaliserRecherche(valeur) {
+        return String(valeur || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+    }
+
+    function produitsCorrespondants(categorie, requete) {
+        const recherche = normaliserRecherche(requete);
+        const sources = recherche
+            ? Object.entries(catalogueProduits).flatMap(([cle, produits]) =>
+                produits.map(prod => ({ prod, cle })))
+            : (catalogueProduits[categorie] || []).map(prod => ({ prod, cle: categorie }));
+
+        return sources
+            .filter(({ prod, cle }) => {
+                if (!recherche) return true;
+                const texte = [
+                    prod.nom,
+                    prod.reference,
+                    prod.prix,
+                    prod.description,
+                    ...(prod.caracteristiques || []),
+                    nomsCategories[cle] || cle
+                ].join(' ');
+                return normaliserRecherche(texte).includes(recherche);
+            })
+            .map(({ prod }) => prod)
+            .sort(comparerPrix);
+    }
+
+    function afficherProduits(categorie, requete = '') {
+        clearTimeout(timerAffichage);
         container.innerHTML = '<div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Chargement...</div>';
 
-        setTimeout(() => {
-            const produits = catalogueProduits[categorie];
+        timerAffichage = setTimeout(() => {
+            const recherche = normaliserRecherche(requete);
+            const produits = produitsCorrespondants(categorie, recherche);
             container.innerHTML = '';
 
-            if (produits && produits.length > 0) {
-                produits.forEach(prod => {
-                    const card = document.createElement('div');
-                    card.className = 'product-card fade-up';
-                    card.setAttribute('role', 'button');
-                    card.setAttribute('tabindex', '0');
-
-                    const medias = getProductMedias(prod);
-                    const thumb = medias.length ? (medias[0].poster || medias[0].src) : 'photos/logo.jpg';
-                    const mediaCount = medias.length;
-                    const hasVideo = medias.some(m => m.type === 'video');
-                    const badge = mediaCount > 1
-                        ? `<span class="product-media-badge">${hasVideo ? '<i class="fa-solid fa-video"></i> ' : '<i class="fa-solid fa-images"></i> '}${mediaCount}</span>`
-                        : '';
-
-                    card.innerHTML = `
-                        <div class="product-img-wrap">
-                            <img src="${thumb}" alt="${escapeHtml(prod.nom)}" loading="lazy" onerror="this.onerror=null;this.src='photos/logo.jpg'">
-                            ${badge}
-                        </div>
-                        <h3 class="product-title">${escapeHtml(prod.nom)}</h3>
-                        <p class="product-ref">Réf : ${escapeHtml(prod.reference)}</p>
-                        <div class="product-bottom">
-                            <p class="product-price${prixSurDemande(prod) ? ' sur-demande' : ''}">${escapeHtml(prod.prix || 'Prix sur demande')}</p>
-                            ${prod.prixNote ? `<p class="product-price-note">${escapeHtml(prod.prixNote)}</p>` : ''}
-                            <span class="product-cta">Voir le produit <i class="fa-solid fa-arrow-right"></i></span>
-                        </div>
-                    `;
-
-                    card.addEventListener('click', () => openProductModal(prod));
-                    card.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            openProductModal(prod);
-                        }
-                    });
-
-                    container.appendChild(card);
-                });
-
-                const newElements = container.querySelectorAll('.fade-up');
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.1 });
-                newElements.forEach(el => observer.observe(el));
-            } else {
-                container.innerHTML = '<p class="no-products">Aucun produit disponible dans cette catégorie pour le moment.</p>';
+            if (statutRecherche) {
+                if (recherche) {
+                    statutRecherche.textContent = produits.length
+                        ? `${produits.length} produit${produits.length > 1 ? 's' : ''} trouvé${produits.length > 1 ? 's' : ''} dans tout le catalogue.`
+                        : `Aucun produit ne correspond à « ${requete.trim()} ». Essayez un autre nom ou une autre référence.`;
+                } else {
+                    const libelle = nomsCategories[categorie] || 'cette catégorie';
+                    statutRecherche.textContent = `${produits.length} produit${produits.length > 1 ? 's' : ''} dans ${libelle}.`;
+                }
             }
-        }, 300);
+
+            if (!produits.length) {
+                container.innerHTML = recherche
+                    ? '<p class="no-products">Aucun produit ne correspond à votre recherche.</p>'
+                    : '<p class="no-products">Aucun produit disponible dans cette catégorie pour le moment.</p>';
+                return;
+            }
+
+            produits.forEach(prod => container.appendChild(creerCarteProduit(prod)));
+            animerApparition();
+        }, 250);
+    }
+
+    function categorieActive() {
+        const actif = document.querySelector('.cat-btn.active');
+        return actif ? actif.getAttribute('data-cat') : 'suisses';
+    }
+
+    function synchroniserRecherche() {
+        if (boutonEffacerRecherche && champRecherche) {
+            boutonEffacerRecherche.hidden = !champRecherche.value.trim();
+        }
+    }
+
+    if (champRecherche) {
+        champRecherche.addEventListener('input', () => {
+            synchroniserRecherche();
+            afficherProduits(categorieActive(), champRecherche.value);
+        });
+        champRecherche.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && champRecherche.value) {
+                champRecherche.value = '';
+                synchroniserRecherche();
+                afficherProduits(categorieActive());
+            }
+        });
+    }
+
+    if (boutonEffacerRecherche) {
+        boutonEffacerRecherche.addEventListener('click', () => {
+            if (!champRecherche) return;
+            champRecherche.value = '';
+            synchroniserRecherche();
+            afficherProduits(categorieActive());
+            champRecherche.focus();
+        });
     }
 
     // Nombre de produits affiché sur chaque bouton de catégorie
@@ -1004,15 +1885,17 @@ function initProductPage() {
     if (catParam && catalogueProduits[catParam]) {
         boutons.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === catParam));
     }
-    const defautBtn = document.querySelector('.cat-btn.active');
-    afficherProduits(defautBtn ? defautBtn.getAttribute('data-cat') : 'suisses');
+    afficherProduits(categorieActive());
 
     boutons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             boutons.forEach(b => b.classList.remove('active'));
             e.currentTarget.classList.add('active');
-            const categorie = e.currentTarget.getAttribute('data-cat');
-            afficherProduits(categorie);
+            if (champRecherche) {
+                champRecherche.value = '';
+                synchroniserRecherche();
+            }
+            afficherProduits(e.currentTarget.getAttribute('data-cat'));
         });
     });
 }
@@ -1219,7 +2102,9 @@ function openProductModal(prod) {
     currentCarousel = buildCarousel(prod);
 
     modal.querySelector('.pm-title').textContent = prod.nom;
-    modal.querySelector('.pm-ref').textContent = 'Réf : ' + prod.reference;
+    const refEl = modal.querySelector('.pm-ref');
+    refEl.textContent = prod.reference ? 'Réf : ' + prod.reference : '';
+    refEl.style.display = prod.reference ? '' : 'none';
     const priceEl = modal.querySelector('.pm-price');
     priceEl.textContent = prod.prix || 'Prix sur demande';
     priceEl.classList.toggle('sur-demande', prixSurDemande(prod));

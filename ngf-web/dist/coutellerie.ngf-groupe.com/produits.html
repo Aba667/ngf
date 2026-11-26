@@ -59,6 +59,18 @@
                 <div class="banner-item"><img src="photos/ambiance-piments.jpg" alt="Piments coupés au couteau Victorinox" loading="lazy"></div>
             </div>
 
+            <div class="products-search fade-up" role="search">
+                <label class="products-search-label" for="product-search">Rechercher dans le catalogue</label>
+                <div class="products-search-field">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="product-search" type="search" placeholder="Nom du produit, référence ou fonction..." autocomplete="off" spellcheck="false">
+                    <button id="clear-product-search" class="products-search-clear" type="button" aria-label="Effacer la recherche" hidden>
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <p id="product-search-status" class="products-search-status" aria-live="polite"></p>
+            </div>
+
             <div class="category-nav fade-up">
     <button class="cat-btn active" data-cat="suisses"><i class="fa-solid fa-shield-halved"></i> Couteaux Suisses</button>
     <button class="cat-btn" data-cat="swiss_cards"><i class="fa-solid fa-credit-card"></i> Swiss Cards</button>
@@ -99,6 +111,6 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261126-catalogue-complet"></script>
 </body>
 </html>
