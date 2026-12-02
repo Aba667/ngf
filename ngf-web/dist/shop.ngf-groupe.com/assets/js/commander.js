@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var WA = "221785892986";
-  var MAIL = "depcom@ngomfreres.com";
+  var MAIL = "ngfdepcom@ngomfreres.com";
 
   var overlay, elKicker, elName, elPrice, elWa, elMail;
 
@@ -39,7 +39,7 @@
           '</a>' +
           '<a class="cmd-choice cmd-choice--mail" data-cmd-mail>' +
             '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>' +
-            '<span>Commander par e-mail<small>depcom@ngomfreres.com</small></span>' +
+            '<span>Commander par e-mail<small>ngfdepcom@ngomfreres.com</small></span>' +
           '</a>' +
         '</div>' +
         '<p class="cmd-modal__note">' +

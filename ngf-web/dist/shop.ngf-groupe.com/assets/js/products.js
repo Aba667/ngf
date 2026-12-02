@@ -35,6 +35,13 @@ const CATEGORIES = [
   "Chambre froide",
   "Sécurité & survie",
   "Électronique de bord",
+  "Entretien",
+  "Manutention",
+  "Emballage",
+  "Signalisation maritime",
+  "Levage",
+  "Robinetterie",
+  "Quincaillerie marine",
 ];
 
 const PRODUCTS = [
@@ -55,10 +62,7 @@ const PRODUCTS = [
     flag: "Tarif", price: "3 140 000", fiche: "moteurs-hidea.html",
     desc: "2 temps 44,1 kW, F-N-R, réservoir 24 L, le plus puissant de la gamme, pour grandes embarcations." },
 
-  /* ----- Lubrifiants (marque Siroil) ----- */
-  { ref: "LUB-SIROIL", cat: "Lubrifiants", name: "Huiles Siroil, en fûts", img: "siroil-futs-noirs.jpg",
-    flag: "",
-    desc: "Lubrifiants de la marque Siroil, en fûts (bidons de 200 L). Réceptionnés et disponibles en stock à Dakar. Demandez les références et les grades." },
+  /* ----- Lubrifiants HAFA ----- */
   { ref: "LUB-HAFA-SEA", cat: "Lubrifiants", name: "HAFA Seaway, gamme nautique", img: "hafa-seaway.jpg", flag: "",
     desc: "Huiles moteur et inverseur pour la plaisance et la pêche : Seateam IB 4T 15W-40 et inverseur SAE 30. Bidons 2 et 5 L." },
   { ref: "LUB-HAFA-WOM", cat: "Lubrifiants", name: "HAFA Womac, engins TP & agricoles", img: "hafa-womac-tp-agricole.jpg", flag: "",
@@ -69,8 +73,8 @@ const PRODUCTS = [
     desc: "Gamme voiture : boîte automatique Gear ATF SP, boîte mécanique Gear GL4+ 75W-80 et moteur Premium P 5W-30 homologué constructeurs." },
   { ref: "LUB-HAFA-BIW", cat: "Lubrifiants", name: "HAFA Biway, deux-roues", img: "hafa-biway.jpg", flag: "",
     desc: "Gamme moto : Racing 4T S 10W-60, transmission Gear 75W-90 et Motor 4T S 5W-40 synthétique." },
-  { ref: "LUB-HAFA-FUT", cat: "Lubrifiants", name: "HAFA, fûts & conditionnements", img: "hafa-futs-conditionnements.jpg", flag: "",
-    desc: "Toute la gamme HAFA en fûts, seaux et bidons, du litre au fût de 208 L. Demandez le conditionnement adapté à votre consommation." },
+  { ref: "LUB-HAFA-FUT", cat: "Lubrifiants", name: "HAFA, fûts & conditionnements", img: "ngf-hafa-futs-gamme.jpg", flag: "",
+    desc: "La gamme HAFA est proposée en plusieurs formats : fûts, seaux et bidons, selon les références. Échangeons sur l’huile et le conditionnement adaptés à votre usage, puis sur leur disponibilité à Dakar." },
 
   /* ----- Pompes ----- */
   { ref: "POM-1001", cat: "Pompes", name: "Motopompe centrifuge", img: "motopompe-centrifuge.jpg", flag: "",
@@ -139,7 +143,7 @@ const PRODUCTS = [
     desc: "Conteneur isotherme de 70 à 220 L, robuste, pour la conservation au froid sur les marchés." },
   { ref: "BAC-2AJ", cat: "Bacs & Conteneurs", name: "Caisse plastique ajourée", img: "caisse-ajouree.jpg", flag: "",
     desc: "Caisse de manutention ajourée, légère et résistante, idéale pour fruits, légumes et marée." },
-  { ref: "BAC-2BL", cat: "Bacs & Conteneurs", name: "Bac de manutention", img: "bac-manutention.jpg", flag: "",
+  { ref: "BAC-2BL", cat: "Bacs & Conteneurs", name: "Bac de manutention", img: "ngf-bac-bleu-manutention.jpg", flag: "",
     desc: "Bac plastique de manutention robuste, empilable, pour le stockage et le transport en atelier." },
   { ref: "BAC-2030", cat: "Bacs & Conteneurs", name: "Bac à poisson 30 L / 20 kg", img: "bac-poisson-30l-20kg.jpg", flag: "",
     desc: "Bac alimentaire 30 L pour 20 kg de marée, poignées encastrées, gerbable plein et emboîtable à vide." },
@@ -153,7 +157,7 @@ const PRODUCTS = [
     desc: "Caisse longue réutilisable, adaptée aux poissons entiers, bonde d'évacuation et lavage en machine." },
   { ref: "BAC-2COL", cat: "Bacs & Conteneurs", name: "Bacs à poisson, gamme de coloris", img: "gamme-bacs-poisson-coloris.jpg", flag: "",
     desc: "Même bac disponible en plusieurs coloris pour distinguer vos espèces, vos lots ou vos clients d'un coup d'œil." },
-  { ref: "BAC-2PAL", cat: "Bacs & Conteneurs", name: "Bacs à poisson sur palette", img: "bacs-poisson-palette.jpg", flag: "",
+  { ref: "BAC-2PAL", cat: "Bacs & Conteneurs", name: "Bacs à poisson sur palette", img: "ngf-bacs-verts-sur-palette.jpg", flag: "",
     desc: "Bacs gerbés sur palette plastique, unité de charge complète pour l'expédition et le transport frigorifique." },
   { ref: "CON-2BLE", cat: "Bacs & Conteneurs", name: "Conteneur isotherme à couvercle", img: "conteneur-isotherme-bleu.jpg", flag: "",
     desc: "Conteneur isotherme à double paroi et couvercle sanglé, bonde de vidange, pour la glace et le poisson en vrac." },
@@ -169,9 +173,9 @@ const PRODUCTS = [
     desc: "Conteneur isotherme 600 L, couvercle sanglé et bonde. Le volume intermédiaire entre le 460 et le 1000 L." },
   { ref: "CON-2SAN", cat: "Bacs & Conteneurs", name: "Conteneur isotherme à couvercle sanglé", img: "conteneur-isotherme-couvercle-sangle.jpg", flag: "",
     desc: "Sangles de fermeture et joint de couvercle : la chaîne du froid tient pendant le transport, même sur piste." },
-  { ref: "CON-2GER", cat: "Bacs & Conteneurs", name: "Conteneurs isothermes gerbés", img: "conteneurs-isothermes-gerbes.jpg", flag: "",
+  { ref: "CON-2GER", cat: "Bacs & Conteneurs", name: "Conteneurs isothermes gerbés", img: "ngf-conteneurs-isothermes-empiles.jpg", flag: "",
     desc: "Gerbables pleins sur plusieurs niveaux : vous stockez et transportez la même quantité sur une empreinte au sol réduite." },
-  { ref: "CON-2OUV", cat: "Bacs & Conteneurs", name: "Conteneur isotherme, couvercle ouvert", img: "conteneur-isotherme-couvercle-ouvert.jpg", flag: "",
+  { ref: "CON-2OUV", cat: "Bacs & Conteneurs", name: "Conteneur isotherme, couvercle ouvert", img: "ngf-bac-isotherme-ouvert.jpg", flag: "",
     desc: "Vue intérieure : parois lisses sans angle vif, lavables au jet, et bonde d'évacuation en point bas." },
 
   /* ----- Caisses-palettes ----- */
@@ -181,7 +185,7 @@ const PRODUCTS = [
     desc: "Caisse-palette montée sur semelle, reprise au transpalette comme au chariot élévateur." },
   { ref: "CPA-4COU", cat: "Caisses-palettes", name: "Caisse-palette avec couvercle", img: "caisse-palette-couvercle.jpg", flag: "",
     desc: "Caisse-palette pleine livrée avec son couvercle : contenu protégé de la poussière et de la pluie, gerbage stable." },
-  { ref: "CPA-4AJC", cat: "Caisses-palettes", name: "Caisse-palette ajourée avec couvercle", img: "caisse-palette-ajouree-couvercle.jpg", flag: "",
+  { ref: "CPA-4AJC", cat: "Caisses-palettes", name: "Caisse-palette ajourée avec couvercle", img: "ngf-caisse-palette-ajouree.jpg", flag: "",
     desc: "Parois ajourées pour la ventilation, avec couvercle. Pour les produits qui doivent respirer pendant le stockage." },
   { ref: "CPA-4REP", cat: "Caisses-palettes", name: "Caisse-palette ajourée repliable", img: "caisse-palette-ajouree-repliable.jpg", flag: "",
     desc: "Parois rabattables : la caisse se replie à vide et divise le volume de retour, un vrai gain sur les rotations." },
@@ -197,8 +201,14 @@ const PRODUCTS = [
     desc: "Palette légère pour fruits, légumes et charges modérées, manipulation et nettoyage faciles." },
 
   /* ----- Cordage & Fil ----- */
-  { ref: "FIL-4PEV", cat: "Fils & ficelles", name: "Bobine fil PE vert", img: "bobine-fil-pe-vert.jpg", flag: "",
+  { ref: "FIL-4PEV", cat: "Fils & ficelles", name: "Bobine fil PE vert", img: "ngf-fil-bobine-verte.jpg", flag: "",
     desc: "Bobine de fil polyéthylène vert, haute ténacité, pour montage et réparation de filets." },
+  { ref: "FIL-BOB-JAU", cat: "Fils & ficelles", name: "Bobine de fil jaune et noir", img: "ngf-fil-bobine-jaune.jpg",
+    desc: "Fil jaune et noir en bobine pour les travaux de montage et de réparation de filets. Précisez le diamètre et la longueur souhaités." },
+  { ref: "FIL-BOB-BLA", cat: "Fils & ficelles", name: "Bobine de fil blanc", img: "ngf-bobine-fil-blanche.jpg",
+    desc: "Fil blanc en bobine pour le montage et la réparation de filets. Précisez le diamètre et la longueur souhaités." },
+  { ref: "FIL-BOB-BIC", cat: "Fils & ficelles", name: "Fil bicolore en couronne", img: "ngf-fil-bobine-bicolore.jpg",
+    desc: "Fil bicolore livré en couronne pour les travaux sur les filets. Précisez le diamètre et la longueur souhaités." },
   { ref: "FIL-4SAP", cat: "Fils & ficelles", name: "Bobine fil Saphir", img: "bobine-fil-saphir.jpg", flag: "",
     desc: "Fil polyéthylène Saphir résistant à l'abrasion et aux UV, pour usages de pêche professionnelle." },
   { ref: "FIL-4NAB", cat: "Fils & ficelles", name: "Bobine fil polyéthylène", img: "bobine-fil-naberan.jpg", flag: "",
@@ -213,7 +223,7 @@ const PRODUCTS = [
   /* ----- Filets ----- */
   { ref: "NET-5JAU", cat: "Filets", name: "Filet de pêche (jaune)", img: "filet-jaune.jpg", flag: "",
     desc: "Filet de pêche en nappe, fil haute ténacité, maillage adapté à la pêche artisanale." },
-  { ref: "NET-5VER", cat: "Filets", name: "Filet de pêche (vert)", img: "filet-vert.jpg", flag: "",
+  { ref: "NET-5VER", cat: "Filets", name: "Filet de pêche (vert)", img: "ngf-filet-vert-plie.jpg", flag: "",
     desc: "Filet de pêche en nappe coloris vert, résistant à l'abrasion et aux UV." },
 
   /* ----- Câbles ----- */
@@ -229,11 +239,11 @@ const PRODUCTS = [
     desc: "Lests et anodes métalliques pour lestage de filets et protection contre la corrosion." },
 
   /* ----- Cerclage ----- */
-  { ref: "CER-8CLIP", cat: "Cerclage", name: "Raccords de feuillard", img: "raccords-feuillard.jpg", flag: "",
+  { ref: "CER-8CLIP", cat: "Cerclage", name: "Chapes et raccords pour feuillard", img: "ngf-chapes-feuillard.jpg", flag: "",
     desc: "Chapes de fermeture pour feuillard acier, à sertir à la cercleuse. Bloquent le cerclage des palettes et charges lourdes." },
   { ref: "CER-8MAC", cat: "Cerclage", name: "Cercleuse manuelle", img: "cercleuse-manuelle.jpg", flag: "",
     desc: "Cercleuse manuelle pour feuillard plastique, tension et soudure, emballage de palettes." },
-  { ref: "CER-8FEU", cat: "Cerclage", name: "Rouleau de feuillard", img: "rouleau-feuillard.jpg", flag: "",
+  { ref: "CER-8FEU", cat: "Cerclage", name: "Rouleau de feuillard", img: "ngf-feuillards-couleurs.jpg", flag: "",
     desc: "Rouleau de feuillard plastique pour cerclage et palettisation, compatible cercleuse manuelle." },
 
   /* ----- Sécurité ----- */
@@ -327,7 +337,7 @@ const PRODUCTS = [
     desc: "Cosse ronde pour épissures et boucles de cordage. Galvanisée, plusieurs diamètres, prix sur devis. 4 références, de 4GUG31748 à 4GUG31955G." },
   { ref: "COS-INOX", cat: "Cosses & ridoirs", name: "Cosse-cœur inox", img: "famille-cosses-ridoirs.jpg", flag: "",
     desc: "Cosse-cœur en acier inoxydable, pour câble et cordage en milieu marin. Prix sur devis. Tailles 7/8″ à 8″. 18 références, de 4GUG110002 à 4GUG110032." },
-  { ref: "COS-BLEU", cat: "Cosses & ridoirs", name: "Cosse-cœur bleue", img: "famille-cosses-ridoirs.jpg", flag: "",
+  { ref: "COS-BLEU", cat: "Cosses & ridoirs", name: "Cosse-cœur bleue", img: "ngf-cosse-bleue.jpg", flag: "",
     desc: "Cosse-cœur à finition bleue, galvanisée, pour gréement de pêche. Prix sur devis. 11 références, de 4GUG212 à 4GUG250." },
   { ref: "RID-LANTERNE", cat: "Cosses & ridoirs", name: "Ridoir à lanterne", img: "famille-cosses-ridoirs.jpg", flag: "",
     desc: "Ridoir ouvert (lanterne) pour tendre haubans et câbles, réglage rapide. Plusieurs tailles, prix sur devis. Tailles 3/16″ à 2″. 13 références, de 4TEG220005 à 4TEG220050." },
@@ -407,7 +417,7 @@ const PRODUCTS = [
   { ref: "CAB-626", cat: "Câbles", name: "Câble acier 6x26 WS, pêche", img: "cable-6x26ws-peche.jpg", flag: "",
     desc: "Construction 6x26 Warrington-Seale : souple et résistant à l'écrasement sur le tambour de treuil." },
   /* ----- Cordage & Fil : cordages ----- */
-  { ref: "COR-POLYSTEEL", cat: "Cordages", name: "Cordage Polysteel", img: "cordage-polysteel.jpg", flag: "",
+  { ref: "COR-POLYSTEEL", cat: "Cordages", name: "Cordage Polysteel", img: "ngf-aussiere-polysteel.jpg", flag: "",
     desc: "Cordage Polysteel haute ténacité, résistant à l'abrasion, pour chalut et travaux lourds. Prix sur devis." },
   { ref: "COR-DYNEEMA", cat: "Cordages", name: "Cordage Dyneema / SK", img: "famille-cordages.jpg", flag: "",
     desc: "Cordage haute performance (Dyneema/SK), très haute charge de rupture à faible poids. Prix sur devis." },
@@ -586,12 +596,12 @@ const PRODUCTS = [
     desc: "Joint de cylindre d'origine Hidea, étanchéité de la culasse. À changer à chaque ouverture." },
 
   /* ----- Filtres (ajout depuis ngf-shop.com) ----- */
-  { ref: "FIL-001", cat: "Filtres", name: "Filtre Hydraulique", img: "shop-filtre-hydraulique.jpg", flag: "",
-    desc: "Filtre hydraulique pour les circuits de puissance des engins et équipements de pont." },
-  { ref: "FIL-002", cat: "Filtres", name: "Filtre à Gasoil HIFI", img: "shop-filtre-a-gasoil-hifi.jpg", flag: "",
-    desc: "Filtre à gasoil HIFI, séparateur d'eau, pour moteurs marins et groupes électrogènes." },
-  { ref: "FIL-003", cat: "Filtres", name: "Filtre", img: "shop-filtre.jpg", flag: "",
-    desc: "Filtre de rechange, disponible en stock à Dakar. Précisez la référence de votre équipement." },
+  { ref: "FIL-001", cat: "Filtres", name: "Filtre hydraulique HIFI FILTER SH 65528", img: "shop-filtre-hydraulique.jpg", flag: "",
+    desc: "Filtre hydraulique HIFI FILTER. Précisez la référence du filtre ou de l’équipement pour confirmer la compatibilité." },
+  { ref: "FIL-002", cat: "Filtres", name: "Filtre à air HIFI FILTER SAC 105004", img: "shop-filtre-a-gasoil-hifi.jpg", flag: "",
+    desc: "Cartouche de filtration d’air HIFI FILTER. La référence et les dimensions sont à confirmer selon le moteur ou l’équipement." },
+  { ref: "FIL-003", cat: "Filtres", name: "Gamme de filtres HIFI FILTER", img: "ngf-filtres-hifi-gamme.jpg", flag: "",
+    desc: "Filtres à air, gasoil, huile et hydrauliques. Transmettez la référence du filtre ou les informations de l’équipement pour identifier le bon modèle." },
 
   /* ----- Protection & vêtements de travail (ajout depuis ngf-shop.com) ----- */
   { ref: "EPI-001", cat: "Protection & vêtements de travail", name: "Tenue Chambre froide", img: "shop-tenue-chambre-froide.jpg", flag: "",
@@ -636,7 +646,7 @@ const PRODUCTS = [
     desc: "Tablier PVC imperméable, protège des projections d'eau et de sang au poste de découpe." },
   { ref: "EPI-021", cat: "Protection & vêtements de travail", name: "Tenue de travail", img: "shop-tenue-de-travail.jpg", flag: "",
     desc: "Tenue de travail résistante pour l'atelier et la manutention." },
-  { ref: "EPI-022", cat: "Protection & vêtements de travail", name: "Veste chambre froide", img: "shop-veste-chambre-froide.jpg", flag: "",
+  { ref: "EPI-022", cat: "Protection & vêtements de travail", name: "Veste chambre froide", img: "ngf-veste-chambre-froide.jpg", flag: "",
     desc: "Veste isolée pour le travail en chambre froide, chaude et déperlante." },
   { ref: "EPI-023", cat: "Protection & vêtements de travail", name: "Gant de triage", img: "shop-gant-de-triage.jpg", flag: "",
     desc: "Gant de triage, prise sûre sur le poisson, pour le tri sur la table." },
@@ -646,7 +656,7 @@ const PRODUCTS = [
     desc: "Gant isolé pour la manutention en chambre froide et le contact avec la glace." },
   { ref: "EPI-026", cat: "Protection & vêtements de travail", name: "Casque de chantier", img: "shop-casque-de-chantier.jpg", flag: "",
     desc: "Casque de chantier conforme, réglable, pour les interventions sur site." },
-  { ref: "EPI-027", cat: "Protection & vêtements de travail", name: "Casque anti bruit", img: "shop-casque-anti-bruit.jpg", flag: "",
+  { ref: "EPI-027", cat: "Protection & vêtements de travail", name: "Casque anti bruit", img: "ngf-casque-antibruit.jpg", flag: "",
     desc: "Casque antibruit pour les postes exposés au bruit des machines." },
   { ref: "EPI-028", cat: "Protection & vêtements de travail", name: "Cagoule Baltic", img: "shop-cagoule-baltic.jpg", flag: "",
     desc: "Cagoule Baltic, protège la tête et le cou du froid sous le casque ou seule." },
@@ -662,11 +672,11 @@ const PRODUCTS = [
     desc: "Blouse jetable pour les visiteurs et les zones à contrainte d'hygiène." },
   { ref: "EPI-034", cat: "Protection & vêtements de travail", name: "Baudrier", img: "shop-baudrier.jpg", flag: "",
     desc: "Baudrier de sécurité pour les travaux en hauteur." },
-  { ref: "EPI-035", cat: "Protection & vêtements de travail", name: "Chaussure de sécurité basse", img: "epi-chaussure-basse.jpg", flag: "",
+  { ref: "EPI-035", cat: "Protection & vêtements de travail", name: "Chaussure de sécurité basse", img: "ngf-chaussure-basse-noire.jpg", flag: "",
     desc: "Chaussure de sécurité basse à embout de protection, semelle antidérapante et antiperforation. Pour l'atelier et la manutention." },
   { ref: "EPI-036", cat: "Protection & vêtements de travail", name: "Chaussure de sécurité montante", img: "epi-chaussure-montante-s3.jpg", flag: "",
     desc: "Chaussure de sécurité montante, tige haute qui protège la cheville, embout et semelle antiperforation. Pour le chantier et les sites industriels." },
-  { ref: "EPI-037", cat: "Protection & vêtements de travail", name: "Tablier PVC rouge", img: "epi-tablier-pvc-rouge.jpg", flag: "",
+  { ref: "EPI-037", cat: "Protection & vêtements de travail", name: "Tablier PVC rouge", img: "ngf-tablier-rouge.jpg", flag: "",
     desc: "Tablier PVC rouge imperméable, protège des projections d'eau et de sang au poste de découpe et de mareyage." },
   { ref: "EPI-038", cat: "Protection & vêtements de travail", name: "Tablier PVC blanc", img: "epi-tablier-pvc-blanc.jpg", flag: "",
     desc: "Tablier PVC blanc conforme au contact alimentaire, pour la criée et la transformation du poisson." },
@@ -674,15 +684,15 @@ const PRODUCTS = [
     desc: "Tablier en coton résistant, respirant, pour l'atelier et les travaux secs." },
 
   /* ----- Chambre froide (ajout depuis ngf-shop.com) ----- */
-  { ref: "FRO-001", cat: "Chambre froide", name: "Racle MONOLAME", img: "shop-racle-monolame.jpg", flag: "",
+  { ref: "FRO-001", cat: "Entretien", name: "Raclette monolame", img: "ngf-raclette-monolame.jpg", flag: "",
     desc: "Racle monolame pour évacuer l'eau et nettoyer les sols de chambre froide et d'atelier." },
-  { ref: "FRO-002", cat: "Chambre froide", name: "Pelle à Glace Plastique", img: "shop-pelle-a-glace-plastique.jpg", flag: "",
+  { ref: "FRO-002", cat: "Manutention", name: "Pelle à Glace Plastique", img: "shop-pelle-a-glace-plastique.jpg", flag: "",
     desc: "Pelle à glace en plastique alimentaire, robuste, pour le service et la manutention de la glace." },
   { ref: "FRO-003", cat: "Chambre froide", name: "Rideau Air pour chambre froide", img: "shop-rideau-air-pour-chambre-froide.jpg", flag: "",
     desc: "Rideau d'air pour chambre froide : coupe l'entrée d'air chaud à l'ouverture des portes et retient le froid." },
   { ref: "FRO-004", cat: "Chambre froide", name: "Rideau lanière grand froid", img: "shop-rideau-laniere-grand-froid.jpg", flag: "",
     desc: "Rideau à lanières PVC grand froid, transparent : cloisonne la chambre froide tout en laissant passer chariots et personnel." },
-  { ref: "FRO-005", cat: "Chambre froide", name: "Chaussons isothermiques", img: "shop-chaussons-isothermiques.jpg", flag: "",
+  { ref: "FRO-005", cat: "Protection & vêtements de travail", name: "Chaussons isothermiques", img: "shop-chaussons-isothermiques.jpg", flag: "",
     desc: "Chaussons isothermiques pour le travail prolongé en chambre froide." },
 
   /* ----- Sécurité & survie (ajout depuis ngf-shop.com) ----- */
@@ -702,9 +712,133 @@ const PRODUCTS = [
     desc: "GPS Garmin pour la navigation, le repérage des zones de pêche et le retour au port." },
 
   /* ----- Palettes (ajout depuis ngf-shop.com) ----- */
-  { ref: "CAI-001", cat: "Palettes", name: "Caillebotis en RESINE", img: "shop-caillebotis-en-resine.jpg", flag: "",
+  { ref: "CAI-001", cat: "Quincaillerie marine", name: "Caillebotis en RESINE", img: "shop-caillebotis-en-resine.jpg", flag: "",
     desc: "Caillebotis en résine, antidérapant et imputrescible, pour sols humides et zones de lavage." },
-  { ref: "CAI-002", cat: "Palettes", name: "Caillebotis en FER", img: "shop-caillebotis-en-fer.jpg", flag: "",
+  { ref: "CAI-002", cat: "Quincaillerie marine", name: "Caillebotis en FER", img: "shop-caillebotis-en-fer.jpg", flag: "",
     desc: "Caillebotis en acier galvanisé, robuste, pour passerelles et zones techniques." },
 
+  /* ----- Articles signalés par le service commercial ----- */
+  {"ref": "ENT-HYDROMAR", "cat": "Entretien", "name": "Hydromar, produit décontaminant", "img": "ngf-hydromar.png", "desc": "Produit décontaminant disponible en plusieurs conditionnements, illustrés dans la fiche. Précisez le conditionnement souhaité."},
+  {"ref": "ENT-FERRONET", "cat": "Entretien", "name": "Ferronet", "img": "ngf-ferronet-conditionnements.jpg", "desc": "Produit d’entretien proposé en plusieurs conditionnements. Précisez le format recherché."},
+  {"ref": "MNT-PELLE", "cat": "Manutention", "name": "Pelle blanche", "img": "ngf-pelle-blanche.jpg", "desc": "Pelle pour les opérations de manutention. Dimensions sur demande."},
+  {"ref": "EMB-IMPRIMANTE", "cat": "Emballage", "name": "Imprimante à étiquettes", "img": "ngf-imprimante-etiquettes-c6500.jpg", "desc": "Imprimante pour étiquettes couleur. Série illustrée dans le rayon : Epson ColorWorks C6500. Précisez le format et le volume d’impression."},
+  {"ref": "EMB-ETIQUETTES", "cat": "Emballage", "name": "Étiquettes autocollantes", "img": "ngf-rouleaux-etiquettes.jpg", "desc": "Rouleaux d’étiquettes adhésives pour identifier les articles, les lots et les colis. Précisez les dimensions et le type d’imprimante."},
+  {"ref": "EMB-ADHESIF", "cat": "Emballage", "name": "Ruban adhésif d’emballage", "img": "ngf-adhesifs-emballage.jpg", "desc": "Pour la fermeture des cartons. Largeur et longueur sur demande."},
+  {"ref": "EMB-FILM", "cat": "Emballage", "name": "Film étirable", "img": "ngf-film-etirable-rouleaux.jpg", "desc": "Pour l’emballage et la palettisation. Précisez la largeur et le format du rouleau."},
+  {"ref": "EMB-SACHET", "cat": "Emballage", "name": "Sachets plastiques", "desc": "Sachets pour le conditionnement et la protection des articles. Précisez les dimensions et la quantité voulues."},
+  {"ref": "MER-BOUEE", "cat": "Signalisation maritime", "name": "Bouée couronne de sauvetage", "img": "ngf-bouee-couronne.jpg", "desc": "Bouée de sauvetage en forme d’anneau, à mettre à disposition à bord ou sur un quai. Communiquez les exigences de votre équipement de sécurité à bord."},
+  {"ref": "MER-PARACHUTE", "cat": "Signalisation maritime", "name": "Fusée parachute de détresse", "img": "ngf-signal-parachute.jpg", "desc": "Pour la signalisation de détresse en mer. Conditions de fourniture sur demande."},
+  {"ref": "MER-MAIN", "cat": "Signalisation maritime", "name": "Feu à main de détresse", "img": "ngf-feu-a-main.jpg", "desc": "Pour la signalisation de détresse en mer. Conditions de fourniture sur demande."},
+  {"ref": "MER-MOB", "cat": "Signalisation maritime", "name": "Signal homme à la mer (MOB)", "desc": "Pour le repérage en cas de chute à la mer. Modèle sur demande."},
+  {"ref": "LEV-PRESSE", "cat": "Levage", "name": "Presse hydraulique de sertissage", "img": "ngf-presse-hydraulique-atelier.jpg", "desc": "Presse pour sertir les manchons sur les câbles métalliques. Précisez le type de manchon et le diamètre du câble."},
+  {"ref": "COR-ACIER", "cat": "Cordages", "name": "Aussière métallique", "img": "ngf-aussiere-metallique.jpg", "desc": "Aussière en câble métallique. Le choix dépend du montage et des dimensions souhaitées. Précisez la longueur, le diamètre et la configuration des extrémités."},
+  {"ref": "ROB-VANNE", "cat": "Robinetterie", "name": "Vanne marine à levier", "img": "ngf-vanne-levier.jpg", "desc": "Vanne de tuyauterie marine avec commande manuelle par levier. Précisez le fluide, le diamètre nominal et le type de raccordement."},
+  {"ref": "ROB-VANNE-BRIDES", "cat": "Robinetterie", "name": "Vannes à brides", "img": "ngf-vannes-stock.jpg", "desc": "Vannes pour tuyauteries à brides. Précisez le diamètre nominal, la pression et le fluide."},
+  {"ref": "ROB-SOUPAPE", "cat": "Robinetterie", "name": "Soupape de sécurité", "img": "ngf-soupape.jpg", "desc": "Soupape destinée à limiter la pression d’un circuit lorsqu’elle dépasse le seuil de réglage. Précisez le fluide, le raccordement et la pression de service."},
+  {"ref": "ROB-MANOMETRES", "cat": "Robinetterie", "name": "Manomètres de pression", "img": "ngf-manometres.jpg", "desc": "Manomètres à cadran pour la lecture de pression. Précisez la plage en bar, le diamètre et le type de raccordement."},
+  {"ref": "ROB-RACCORDS", "cat": "Robinetterie", "name": "Raccords et accessoires de tuyauterie", "img": "ngf-raccords-assortiment.jpg", "desc": "Assortiment de raccords, coudes, tés et accessoires. Précisez le diamètre, le filetage et l’usage prévu."},
+  {"ref": "QUI-BACHE", "cat": "Quincaillerie marine", "name": "Bâche de protection", "desc": "Bâche pour couvrir du matériel ou des marchandises pendant le stockage ou le transport. Précisez les dimensions et l’usage prévu."},
+
+  {"ref": "MNT-PELLE-OR", "cat": "Manutention", "name": "Pelle de manutention orange", "img": "ngf-pelle-manutention-orange.jpg", "desc": "Pelle à poignée en D. Précisez les dimensions et l’usage souhaités."},
+  {"ref": "MNT-BAC-VERT", "cat": "Manutention", "name": "Bac de manutention vert", "img": "ngf-bac-vert-manutention.jpg", "desc": "Bac rectangulaire pour manutention. Dimensions et contenance sur demande."},
+  {"ref": "PAL-PLATE", "cat": "Palettes", "name": "Palette plastique à plateau plein", "img": "ngf-palette-plateau-plein.jpg", "desc": "Palette en plastique à surface pleine qui soutient les colis sur toute la largeur du plateau. Précisez le format et la charge souhaités."},
+  {"ref": "EPI-CHAUSSURE-LACETS", "cat": "Protection & vêtements de travail", "name": "Chaussures de sécurité montantes à lacets", "img": "ngf-chaussure-montante-lacets.jpg", "desc": "Chaussures de sécurité à tige montante et fermeture par lacets, pour l’atelier ou le chantier selon le modèle. Indiquez la pointure et les exigences de protection de votre poste."},
+  {"ref": "EPI-GANT-LONG", "cat": "Protection & vêtements de travail", "name": "Gants de protection à manchette longue", "img": "ngf-gants-manchette-longue.jpg", "desc": "Gants de travail à manchette prolongée qui couvre le poignet et une partie de l’avant-bras. Précisez la taille et le type de protection recherché."},
+  {"ref": "MER-GILET-VERT", "cat": "Sécurité & survie", "name": "Gilet de sauvetage haute visibilité, vert", "img": "ngf-gilet-sauvetage-vert.jpg", "desc": "Gilet de sauvetage vert haute visibilité pour les activités à bord. Indiquez la taille et la flottabilité requises."},
+  {"ref": "MER-COFFRET", "cat": "Signalisation maritime", "name": "Coffret de signaux de détresse", "img": "ngf-coffret-signaux-detresse.jpg", "desc": "Composition et disponibilité sur demande selon l’équipement du navire."},
+  {"ref": "FIL-CARBURANT", "cat": "Filtres", "name": "Filtres et séparateurs de carburant HIFI FILTER", "img": "ngf-filtres-carburant-hifi.jpg", "desc": "Filtres et séparateurs pour retenir les impuretés ou séparer l’eau du carburant, selon le modèle. Indiquez le moteur, le type de montage et la référence du filtre pour vérifier la compatibilité."},
+  {"ref": "FIL-KIT-HIFI", "cat": "Filtres", "name": "Kit de maintenance HIFI FILTER", "img": "ngf-kit-maintenance-hifi.jpg", "desc": "Composition selon le moteur ou l’équipement. Indiquez sa marque, son modèle et son numéro de série."},
+  {"ref": "FIL-BOB-BLEU", "cat": "Fils & ficelles", "name": "Bobine de fil bleu", "img": "ngf-bobine-fil-bleue.jpg", "desc": "Fil bleu en bobine adapté aux travaux de montage et de réparation de filets. Précisez le diamètre et la longueur souhaités."},
+  {"ref": "ROB-VANNE-VOLANT", "cat": "Robinetterie", "name": "Vanne à brides et à volant", "img": "ngf-vanne-brides-volant.jpg", "desc": "Vanne de tuyauterie à raccordement par brides, commandée manuellement par un volant. Précisez le diamètre nominal, la pression et le fluide."},
+  {"ref": "ROB-COUDES", "cat": "Robinetterie", "name": "Coudes filetés pour tuyauterie", "img": "ngf-coude-filete.jpg", "desc": "Raccords coudés à visser pour changer la direction d’une ligne de tuyauterie. Indiquez le diamètre, le filetage et la matière demandés."},
+  {"ref": "ROB-COUDE-UNION", "cat": "Robinetterie", "name": "Coude union fileté", "img": "ngf-coude-union.jpg", "desc": "Raccord coudé avec union démontable, pour changer la direction d’une tuyauterie et faciliter son démontage. Indiquez le diamètre et le type de raccordement."},
+
 ];
+
+/* Documents techniques des fournisseurs, ouverts depuis chaque produit concerné. */
+const DOCUMENTATION_PAR_CATEGORIE = {
+  "Filtres": { fiche: "https://hifi-filter.com/wp-content/uploads/2021/11/Catalog-HIFI-FILTER-Marine.pdf", ficheLabel: "Catalogue HIFI (PDF)" },
+  "Lubrifiants": { fiche: "https://www.hafa.fr/catalogue-lubrifiants/", ficheLabel: "Catalogue HAFA" },
+  "Bacs & Conteneurs": { fiche: "https://www.naberan.com/site/assets/files/1959/catalogo_cajas-2.pdf", ficheLabel: "Catalogue Naberan (PDF)" },
+  "Caisses-palettes": { fiche: "https://www.naberan.com/site/assets/files/1959/catalogo_cajas-2.pdf", ficheLabel: "Catalogue Naberan (PDF)" },
+  "Palettes": { fiche: "https://www.naberan.com/site/assets/files/1959/catalogo_cajas-2.pdf", ficheLabel: "Catalogue Naberan (PDF)" },
+  "Câbles": { fiche: "https://www.naberan.com/fr/products/cable-y-cable-mixto/", ficheLabel: "Documentation Naberan" },
+  "Cordages": { fiche: "https://www.naberan.com/fr/products/cuerdas-1/", ficheLabel: "Documentation Naberan" },
+  "Filets": { fiche: "https://www.naberan.com/fr/products/redes/", ficheLabel: "Fiches des filets" },
+  "Flotteurs & bouées": { fiche: "https://www.naberan.com/site/assets/files/1851/ficha-boyas-flotadores-es.pdf", ficheLabel: "Fiche flotteurs (PDF)" },
+  "Manilles": { fiche: "https://www.naberan.com/site/assets/files/1869/grillete.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Poulies & réas": { fiche: "https://www.naberan.com/site/assets/files/1878/pastecas.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Émerillons": { fiche: "https://www.naberan.com/site/assets/files/1847/giratorio.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Cosses & ridoirs": { fiche: "https://www.naberan.com/site/assets/files/1870/guardacabos.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Crochets & anneaux de senne": { fiche: "https://www.naberan.com/site/assets/files/1862/ganchos.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Anneaux": { fiche: "https://www.naberan.com/site/assets/files/1864/anillas.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Chaînes & connecteurs": { fiche: "https://www.naberan.com/site/assets/files/1872/cadena.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Manchons & terminaisons": { fiche: "https://www.naberan.com/site/assets/files/1879/casquillos.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "Anodes": { fiche: "https://www.naberan.com/site/assets/files/1886/anodos-1.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+};
+
+const DOCUMENTATION_PAR_REFERENCE = {
+  "FIL-CARBURANT": { fiche: "https://hifi-filter.com/fr/solutions/moteur/carburant/", ficheLabel: "Documentation filtration carburant" },
+  "NET-POLYSTEEL": { fiche: "https://www.naberan.com/site/assets/files/1929/sacos.pdf", ficheLabel: "Fiche culs de chalut Naberan (PDF)" },
+  "EMB-IMPRIMANTE": { fiche: "https://www.epson.fr/fr_FR/produits/imprimantes/imprimantes-d%E2%80%99%C3%A9tiquettes-couleur/colorworks-c6500-series/p/28377", ficheLabel: "Documentation Epson C6500" },
+  "COR-4PP": { fiche: "https://www.naberan.com/site/assets/files/1966/cuerda-1.pdf", ficheLabel: "Fiche cordage (PDF)" },
+  "COR-DYNEEMA": { fiche: "https://www.naberan.com/site/assets/files/1971/dynema_cuerda.pdf", ficheLabel: "Fiche Dyneema (PDF)" },
+  "COR-COMBINE": { fiche: "https://www.naberan.com/site/assets/files/1962/cable-mixto.pdf", ficheLabel: "Fiche câble mixte (PDF)" },
+  "COR-3NYL": { fiche: "https://www.naberan.com/site/assets/files/1966/cuerda-1.pdf", ficheLabel: "Fiche cordage (PDF)" },
+  "COR-3PPT": { fiche: "https://www.naberan.com/site/assets/files/1966/cuerda-1.pdf", ficheLabel: "Fiche cordage (PDF)" },
+  "COR-DTRE": { fiche: "https://www.naberan.com/site/assets/files/1969/cuerda_doble_trenzado.pdf", ficheLabel: "Fiche double tresse (PDF)" },
+  "ACC-7ANO": { fiche: "https://www.naberan.com/site/assets/files/1886/anodos-1.pdf", ficheLabel: "Documentation de la gamme (PDF)" },
+  "ROC-DISC": { fiche: "https://www.naberan.com/site/assets/files/1915/rockhopper.pdf", ficheLabel: "Fiche Rockhopper (PDF)" },
+  "ROC-BOURRELET": { fiche: "https://www.naberan.com/site/assets/files/1912/burlon_de_goma.pdf", ficheLabel: "Fiche bourrelet (PDF)" },
+};
+
+PRODUCTS.forEach((product) => {
+  const document = DOCUMENTATION_PAR_REFERENCE[product.ref] || DOCUMENTATION_PAR_CATEGORIE[product.cat];
+  if (document && !product.fiche) Object.assign(product, document);
+});
+
+/* Vues supplémentaires identifiées par référence. Les assortiments restent
+   dans les galeries de rayon lorsqu’une photo ne correspond pas à un modèle. */
+const PRODUCT_PHOTOS = {
+  "ENT-HYDROMAR": [
+    ["ngf-hydromar-seau.jpg", "Conditionnement en seau"],
+    ["ngf-hydromar-bidon.jpg", "Conditionnement en bidon"],
+    ["ngf-hydromar-sacs.jpg", "Conditionnement en sac"],
+  ],
+  "ENT-FERRONET": [
+    ["ngf-ferronet-bouteille.jpg", "Conditionnement en bouteille"],
+    ["ngf-ferronet.jpg", "Vue de l’étiquette Ferronet"],
+  ],
+  "MNT-BAC-VERT": [
+    ["ngf-bac-vert-angle.jpg", "Bac vu de trois quarts"],
+    ["ngf-bacs-verts-gerbes.jpg", "Bacs empilés"],
+    ["ngf-bacs-verts-sur-palette.jpg", "Bacs sur palette"],
+  ],
+  "PAL-PLATE": [["ngf-palette-bleue-pleine.jpg", "Plateau plein de la palette bleue"]],
+  "EMB-ETIQUETTES": [["ngf-etiquettes.jpg", "Détail des étiquettes"]],
+  "EMB-ADHESIF": [
+    ["ngf-ruban-adhesif.jpg", "Rouleau adhésif"],
+    ["ngf-ruban-transparent.jpg", "Version transparente"],
+  ],
+  "EMB-FILM": [
+    ["ngf-film-etirable.jpg", "Détail du rouleau"],
+    ["ngf-film-etirable-palette.jpg", "Film utilisé pour la palettisation"],
+  ],
+  "CER-8FEU": [
+    ["ngf-rouleaux-feuillard.jpg", "Feuillard en rouleaux"],
+    ["ngf-feuillards-couleurs.jpg", "Assortiment de feuillards"],
+  ],
+  "MER-COFFRET": [["ngf-sac-signaux-marins.jpg", "Exemple de conditionnement des signaux"]],
+  "LUB-HAFA-SEA": [["ngf-hafa-seaway-gamme.jpg", "Gamme nautique Seaway"]],
+  "LUB-HAFA-WOM": [["ngf-hafa-gamme-engins.jpg", "Lubrifiants pour engins"]],
+  "LUB-HAFA-FUT": [["hafa-futs-conditionnements.jpg", "Fûts et autres conditionnements"]],
+  "FIL-003": [
+    ["ngf-hifi-cartouches-longues.jpg", "Cartouches filtrantes"],
+    ["ngf-hifi-cartouches-joints.jpg", "Cartouches et joints"],
+    ["ngf-hifi-filtration-assortiment.jpg", "Assortiment de filtres"],
+  ],
+  "CON-0460": [["conteneur-isotherme-460l-ouvert.jpg", "Vue du conteneur ouvert"]],
+  "ROB-VANNE-BRIDES": [["ngf-vannes-parc.jpg", "Autres vannes à brides"]],
+  "ROB-MANOMETRES": [["ngf-manometres-pression.jpg", "Autres modèles de manomètres"]],
+  "ROB-RACCORDS": [["ngf-raccords-filetes.jpg", "Assortiment de raccords filetés"]],
+};

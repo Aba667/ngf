@@ -44,7 +44,6 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const grid = $("#grid");
 const countEl = $("#result-count");
 const emptyEl = $("#empty");
-const filtersEl = $("#filters");
 const searchEl = $("#search");
 const sortEl = $("#sort");
 
@@ -82,60 +81,124 @@ const CAT_SLUGS = {
   "securite": "Sécurité",
 };
 
-function slugOf(cat) {
-  return Object.keys(CAT_SLUGS).find((k) => CAT_SLUGS[k] === cat) || "";
+const SHOP_SECTIONS = [
+  ["entretien", "Produits d’entretien", ["Entretien"]],
+  ["manutention", "Manutention", ["Bacs & Conteneurs", "Caisses-palettes", "Palettes", "Manutention", "Chambre froide"]],
+  ["emballage", "Emballage", ["Cerclage", "Emballage"]],
+  ["epi", "Équipements de protection (EPI)", ["Protection & vêtements de travail"]],
+  ["securite-mer", "Sécurité en mer", ["Sécurité", "Sécurité & survie", "Signalisation maritime"]],
+  ["materiel-levage", "Levage", ["Câbles", "Manilles", "Poulies & réas", "Émerillons", "Maillons & margouillets", "Cosses & ridoirs", "Anneaux", "Chaînes & connecteurs", "Manchons & terminaisons", "Levage & manutention", "Levage"]],
+  ["amarres", "Cordages et amarres", ["Cordages"]],
+  ["chaluts", "Chaluts et pêche", ["Fils & ficelles", "Filets", "Flotteurs & bouées", "Crochets & anneaux de senne"]],
+  ["lubrifiants", "Lubrifiants", ["Lubrifiants"]],
+  ["filtres-hifi", "Filtres et filtration", ["Filtres"]],
+  ["quincaillerie-marine", "Quincaillerie marine et divers", ["Pompes", "Pièces de pompes", "Anodes", "Électronique de bord", "Moteurs Hidea", "Pièces moteur Hidea", "Robinetterie", "Quincaillerie marine"]],
+];
+
+const SECTION_LABELS = new Map(SHOP_SECTIONS.map(([id, label]) => [id, label]));
+const SECTION_BY_CATEGORY = new Map(
+  SHOP_SECTIONS.flatMap(([id, , categories]) => categories.map((cat) => [cat, id]))
+);
+
+const PRODUCT_SECTIONS = new Map([
+  ["SEC-9FLO", "chaluts"],
+  ["CAB-PLOMBE", "chaluts"],
+  ["CAB-626", "chaluts"],
+  ["CHN-CALIBREE", "amarres"],
+  ["ACC-7ANO", "quincaillerie-marine"],
+  ["DIV-TENDEUR", "quincaillerie-marine"],
+  ["DIV-PROTECTION", "quincaillerie-marine"],
+  ["MNT-DIVERS", "manutention"],
+]);
+
+function sectionOf(product) {
+  return PRODUCT_SECTIONS.get(product.ref) || SECTION_BY_CATEGORY.get(product.cat) || "quincaillerie-marine";
 }
 
-function applyHash() {
-  const cat = CAT_SLUGS[location.hash.replace("#", "")];
-  selectCategory(cat || "all", { fromHash: true });
-  // Arrivée sur une catégorie (lien profond ou pied de page) : montrer le catalogue.
-  if (cat) $(".shop-tools")?.scrollIntoView({ block: "start" });
+const sectionSelect = $("#product-section");
+const subcategorySelect = $("#product-subcategory");
+const resetFilters = $("#reset-filters");
+const epiBanner = $("#catalogue-epi-banner");
+const sectionTitle = $("#shop-section-title");
+const departments = $("#shop-departments");
+const departmentGrids = $$("[data-department]", departments);
+const productPage = $("#product-page");
+const productRef = new URLSearchParams(location.search).get("produit");
+const selectedProduct = PRODUCTS.find((product) => product.ref === productRef);
+
+function productLink(product) {
+  return `?produit=${encodeURIComponent(product.ref)}`;
 }
 
-function selectCategory(cat, opts = {}) {
-  state.cat = cat;
-  $$(".chip", filtersEl).forEach((c) => {
-    const on = c.dataset.cat === cat;
-    c.classList.toggle("is-active", on);
-    c.setAttribute("aria-selected", String(on));
+function departmentTarget(slug) {
+  const department = slug.replace(/^produits-/, "");
+  if (!SECTION_LABELS.has(department)) return null;
+  return document.getElementById(slug === department ? `${department}-title` : slug);
+}
+
+function applyHash(event) {
+  if (event) state.query = searchEl.value = "";
+  const slug = location.hash.slice(1);
+  const oldCategory = CAT_SLUGS[slug];
+  const department = departmentTarget(slug) || (slug === "rayons" ? $("#departments-title") : null);
+  const section = department ? null : SECTION_BY_CATEGORY.get(oldCategory);
+  selectCategory(section || "all", {
+    fromHash: true,
+    subcategory: section && oldCategory ? oldCategory : "all",
   });
-  if (!opts.fromHash) {
-    const slug = cat === "all" ? "" : slugOf(cat);
+  if (department) {
+    department.scrollIntoView({ block: "start" });
+    if (event) department.focus({ preventScroll: true });
+  } else if (slug) {
+    $(".shop-tools").scrollIntoView({ block: "start" });
+    if (event) sectionTitle.focus({ preventScroll: true });
+  } else if (event) {
+    $("#departments-title").focus();
+  }
+}
+
+function selectCategory(section, { fromHash = false, subcategory = "all" } = {}) {
+  state.cat = section;
+  sectionSelect.value = section;
+  const counts = new Map();
+  PRODUCTS.filter((product) => sectionOf(product) === section).forEach(({ cat }) => {
+    counts.set(cat, (counts.get(cat) || 0) + 1);
+  });
+  subcategorySelect.replaceChildren(new Option("Toutes les sous-catégories", "all"));
+  [...counts].sort(([a], [b]) => a.localeCompare(b, "fr")).forEach(([cat, count]) => {
+    subcategorySelect.add(new Option(`${cat} (${count})`, cat));
+  });
+  subcategorySelect.value = counts.has(subcategory) ? subcategory : "all";
+  subcategorySelect.closest(".catalogue-subcategory").hidden = counts.size < 2;
+  if (!fromHash) {
+    const url = new URL(location.href);
+    url.hash = section === "all" ? "tous-produits" : section;
     try {
-      history.replaceState(null, "", slug ? `#${slug}` : location.pathname);
+      history.replaceState(null, "", url);
     } catch {
-      /* file:// : l'URL n'est pas réécrite, le filtre fonctionne quand même */
+      /* Le filtre reste disponible en aperçu local. */
     }
   }
   render();
 }
 
-/* ---------- Filtres ------------------------------------------------------ */
 function buildFilters() {
-  const counts = PRODUCTS.reduce((acc, p) => {
-    acc[p.cat] = (acc[p.cat] || 0) + 1;
-    return acc;
-  }, {});
-
-  const chips = [["all", "Tout le catalogue", PRODUCTS.length]].concat(
-    CATEGORIES.map((c) => [c, c, counts[c] || 0])
-  );
-
-  filtersEl.innerHTML = chips
-    .map(
-      ([value, label, n]) => `
-      <button class="chip${value === "all" ? " is-active" : ""}"
-              type="button" role="tab" data-cat="${escapeAttr(value)}"
-              aria-selected="${value === "all"}">
-        ${escapeHtml(label)} <span class="chip__n">${n}</span>
-      </button>`
-    )
-    .join("");
-
-  filtersEl.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (btn) selectCategory(btn.dataset.cat);
+  const counts = new Map();
+  PRODUCTS.forEach((product) => {
+    const section = sectionOf(product);
+    counts.set(section, (counts.get(section) || 0) + 1);
+  });
+  sectionSelect.add(new Option(`Toutes les familles (${PRODUCTS.length})`, "all"));
+  SHOP_SECTIONS.forEach(([id, label]) => {
+    sectionSelect.add(new Option(`${label} (${counts.get(id) || 0})`, id));
+  });
+  sectionSelect.addEventListener("change", () => selectCategory(sectionSelect.value));
+  subcategorySelect.addEventListener("change", render);
+  resetFilters.addEventListener("click", () => {
+    state.query = searchEl.value = "";
+    state.sort = sortEl.value = "default";
+    selectCategory("all");
+    searchEl.focus();
   });
 }
 
@@ -207,14 +270,28 @@ function visibleProducts() {
   // quelque part dans le nom, la description, la référence ou la catégorie.
   const mots = norm(state.query).split(/\s+/).filter(Boolean);
   let list = PRODUCTS.filter((p) => {
-    if (state.cat !== "all" && p.cat !== state.cat) return false;
+    const section = sectionOf(p);
+    if (state.cat !== "all" && section !== state.cat) return false;
+    if (subcategorySelect.value !== "all" && p.cat !== subcategorySelect.value) return false;
     if (!mots.length) return true;
-    const foin = norm(`${p.name} ${p.desc} ${p.ref} ${p.cat}`);
+    const sectionName = SECTION_LABELS.get(section);
+    const foin = norm(`${p.name} ${p.desc} ${p.ref} ${p.cat} ${sectionName}`);
     return mots.every((m) => foin.includes(m));
   });
 
   if (state.sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "fr"));
-  else if (state.sort === "ref") list = [...list].sort((a, b) => a.ref.localeCompare(b.ref));
+  else if (state.sort === "ref") list.sort((a, b) => a.ref.localeCompare(b.ref, "fr", { numeric: true }));
+  else if (mots.length) {
+    const query = mots.join(" ");
+    const score = (product) => {
+      const name = norm(product.name);
+      if (norm(product.ref) === query || name === query) return 0;
+      if (name.startsWith(query)) return 1;
+      if (mots.every((word) => name.includes(word))) return 2;
+      return 3;
+    };
+    list.sort((a, b) => score(a) - score(b));
+  }
 
   return list;
 }
@@ -238,8 +315,122 @@ function mainSiteURL(page) {
   return (onProd ? "https://ngf-groupe.com/" : "../") + page;
 }
 
+function documentationLink(product, className) {
+  if (!product.fiche) return "";
+  const href = product.fiche.startsWith("https://") ? product.fiche : mainSiteURL(product.fiche);
+  return `<a class="${className}" href="${escapeAttr(href)}">${escapeHtml(product.ficheLabel || "Fiche technique")}</a>`;
+}
+
+function productPresentation(product, expanded = false) {
+  const supplierSource = product.fiche?.startsWith("https://www.naberan.com/");
+  const documentation = documentationLink(product, "pcard__fiche");
+  if (!supplierSource && !expanded) {
+    return {
+      description: escapeHtml(product.desc),
+      details: "",
+      documentation,
+    };
+  }
+
+  const parts = product.desc.split(/(?<=\.)\s+(?=(?:Tailles? |SWL |\d+ références?,))/);
+  const description = escapeHtml(parts.shift());
+  const specs = parts.length
+    ? `<ul>${parts.map((part) => `<li>${escapeHtml(part.replace(/^SWL /, "Charge utile (SWL) "))}</li>`).join("")}</ul>`
+    : "";
+  if (expanded) {
+    return {
+      description,
+      details: specs ? `<section class="product-specs"><h2>Caractéristiques</h2>${specs}</section>` : "",
+      documentation,
+    };
+  }
+  return {
+    description,
+    details: `<details class="product-details">
+      <summary>${specs ? "Caractéristiques et documentation" : "Documentation fabricant"}</summary>
+      ${specs}
+      ${documentation}
+    </details>`,
+    documentation: "",
+  };
+}
+
+function showProductPage(product) {
+  $$(".shop-hero, .shop-tools, .shop-body, #shop-departments").forEach((section) => { section.hidden = true; });
+  productPage.hidden = false;
+  $$('.site-footer a[href^="#"]').forEach((link) => { link.href = `./${link.getAttribute("href")}`; });
+
+  if (!product) {
+    document.title = "Produit introuvable · Groupe NGF";
+    productPage.innerHTML = `<h1>Produit introuvable</h1>
+      <p>Cette référence ne figure pas dans la boutique.</p>
+      <a class="btn btn--azure" href="./#rayons">Retrouver les rayons</a>`;
+    return;
+  }
+
+  const department = sectionOf(product);
+  const presentation = productPresentation(product, true);
+  const source = (filename) => `../assets/img/products/${encodeURIComponent(filename)}`;
+  const extraPhotos = (PRODUCT_PHOTOS[product.ref] || []).filter(([filename]) => filename !== product.img);
+  const images = product.img ? [[product.img, "Vue principale"], ...extraPhotos] : extraPhotos;
+  const gallery = images.length ? `
+    <figure class="product-gallery__figure">
+      <a href="${source(images[0][0])}" target="_blank" rel="noopener" aria-label="Agrandir la photo">
+        <img src="${source(images[0][0])}" alt="${escapeAttr(product.name)}" width="640" height="480">
+      </a>
+      <figcaption class="product-gallery__caption" aria-live="polite">${escapeHtml(images[0][1])}</figcaption>
+    </figure>
+    ${images.length > 1 ? `<ul class="product-gallery__thumbs" aria-label="Photos du produit">
+      ${images.map(([filename, label], index) => `<li><button type="button" data-product-photo="${index}" aria-pressed="${index === 0}">
+        <img src="${source(filename)}" alt="" width="68" height="56" loading="lazy"><span>${escapeHtml(label)}</span>
+      </button></li>`).join("")}
+    </ul>` : ""}` : productMedia(product);
+
+  document.title = `${product.name} · Boutique Groupe NGF`;
+  $('meta[name="description"]')?.setAttribute("content", product.desc);
+  productPage.innerHTML = `
+    <nav class="crumb product-page__crumb" aria-label="Fil d’Ariane">
+      <a href="./#rayons">Boutique</a><span aria-hidden="true">/</span>
+      <a href="./#produits-${escapeAttr(department)}">${escapeHtml(SECTION_LABELS.get(department))}</a>
+    </nav>
+    <header class="product-page__head">
+      <p class="product-page__reference"><span>${escapeHtml(product.cat)}</span><span>Réf. ${escapeHtml(product.ref)}</span></p>
+      <h1>${escapeHtml(product.name)}</h1>
+    </header>
+    <div class="product-page__layout">
+      <div class="product-gallery">${gallery}</div>
+      <div class="product-page__info">
+        <h2>Descriptif</h2>
+        <p class="product-page__description">${presentation.description}</p>
+        ${presentation.details}
+        ${presentation.documentation ? `<p class="product-page__source">${presentation.documentation}</p>` : ""}
+        <div class="product-page__action">
+          ${product.price
+            ? `<p class="pcard__price">${escapeHtml(product.price)} <span>FCFA</span></p>
+               <button class="btn btn--azure" type="button" data-commander="${escapeAttr(JSON.stringify({ name: product.name.replace(/^Moteur\s+/i, ""), price: product.price }))}">Commander</button>`
+            : `<button class="btn btn--azure js-add" type="button" data-ref="${escapeAttr(product.ref)}">Ajouter à ma demande</button>`}
+        </div>
+      </div>
+    </div>`;
+
+  const thumbnails = $(".product-gallery__thumbs", productPage);
+  thumbnails?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-product-photo]");
+    if (!button) return;
+    const [filename, label] = images[Number(button.dataset.productPhoto)];
+    $("[aria-pressed='true']", thumbnails)?.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-pressed", "true");
+    const figure = $(".product-gallery__figure", productPage);
+    $("img", figure).src = source(filename);
+    $("img", figure).alt = `${product.name} · ${label}`;
+    $("a", figure).href = source(filename);
+    $("figcaption", figure).textContent = label;
+  });
+}
+
 function card(p) {
   const inCart = state.cart[p.ref] || 0;
+  const presentation = productPresentation(p);
 
   /* Produit tarifé (moteurs) : prix affiché + bouton Commander (choix WhatsApp/e-mail). */
   let foot;
@@ -249,7 +440,7 @@ function card(p) {
       <div class="pcard__price">${escapeHtml(p.price)} <span>FCFA</span></div>
       <div class="pcard__foot pcard__foot--order">
         <button class="btn btn--azure btn--sm" type="button" data-commander="${cmd}">Commander</button>
-        ${p.fiche ? `<a class="pcard__fiche" href="${escapeAttr(mainSiteURL(p.fiche))}">Fiche technique</a>` : ""}
+        ${presentation.documentation}
       </div>`;
   } else {
     foot = `
@@ -257,23 +448,44 @@ function card(p) {
         <button class="btn btn--azure btn--sm js-add" type="button" data-ref="${escapeAttr(p.ref)}">
           ${inCart ? `Dans ma demande (${inCart})` : "Ajouter à ma demande"}
         </button>
+        ${presentation.documentation}
       </div>`;
   }
 
   return `
   <article class="pcard" data-ref="${escapeAttr(p.ref)}">
-    <div class="pcard__media">
+    <a class="pcard__media" href="${productLink(p)}" aria-label="Voir la fiche de ${escapeAttr(p.name)}">
       ${productMedia(p)}
       ${p.flag ? `<span class="pcard__flag">${escapeHtml(p.flag)}</span>` : ""}
-    </div>
+    </a>
     <div class="pcard__body">
       <span class="mono pcard__cat">${escapeHtml(p.cat)} · ${escapeHtml(p.ref)}</span>
-      <h3 class="pcard__name">${escapeHtml(p.name)}</h3>
-      <p class="pcard__desc">${escapeHtml(p.desc)}</p>
+      <h3 class="pcard__name"><a href="${productLink(p)}">${escapeHtml(p.name)}</a></h3>
+      <p class="pcard__desc">${presentation.description}</p>
+      ${presentation.details}
       ${foot}
     </div>
   </article>`;
 }
+
+const FAMILY_USAGE = {
+  "Bacs & Conteneurs": "Bacs et conteneurs pour trier, stocker et transporter les produits.",
+  "Caisses-palettes": "Caisses-palettes pour le stockage et la manutention en vrac.",
+  "Palettes": "Supports de manutention pour déplacer, stocker ou gerber les charges.",
+  "Câbles": "Câbles pour équiper les engins de pêche, les treuils et les gréements.",
+  "Cordages": "Cordes et tresses pour l’amarrage, le gréement et les opérations de pêche.",
+  "Filets": "Nappes et filets de pêche à comparer par matière et par maillage.",
+  "Flotteurs & bouées": "Flottaison des engins de pêche et repérage en surface.",
+  "Manilles": "Pièces de liaison pour raccorder câbles, chaînes et accessoires de gréement.",
+  "Poulies & réas": "Accessoires de renvoi et de guidage pour les câbles et les cordages.",
+  "Émerillons": "Liaisons tournantes pour limiter le vrillage d’une ligne ou d’un câble.",
+  "Cosses & ridoirs": "Cosses pour protéger les boucles et ridoirs pour régler la tension.",
+  "Crochets & anneaux de senne": "Accessoires pour le montage et la manœuvre des sennes.",
+  "Anneaux": "Anneaux de liaison pour monter ou raccorder les éléments d’un gréement.",
+  "Chaînes & connecteurs": "Chaînes et pièces de jonction pour le mouillage et la manutention.",
+  "Manchons & terminaisons": "Accessoires pour assembler ou terminer un câble selon sa section.",
+  "Anodes": "Protection des coques et des pièces métalliques contre la corrosion.",
+};
 
 /* Carte de famille : une seule vignette pour N modèles qui partagent la photo. */
 function familyCard(f) {
@@ -291,9 +503,9 @@ function familyCard(f) {
       <span class="pcard__flag pcard__flag--fam">${n} modèles</span>
     </div>
     <div class="pcard__body">
-      <span class="mono pcard__cat">${escapeHtml(f.cat)}</span>
       <h3 class="pcard__name">${escapeHtml(f.cat)}</h3>
-      <p class="pcard__desc">${escapeHtml(apercu)}${reste > 0 ? ` et ${reste} autre${reste > 1 ? "s" : ""}` : ""}.</p>
+      ${FAMILY_USAGE[f.cat] ? `<p class="pcard__desc">${escapeHtml(FAMILY_USAGE[f.cat])}</p>` : ""}
+      <p class="pcard__models">${escapeHtml(apercu)}${reste > 0 ? ` et ${reste} autre${reste > 1 ? "s" : ""}` : ""}.</p>
       ${prix ? `<div class="pcard__price pcard__price--fam">de ${escapeHtml(prix)} <span>FCFA</span></div>` : ""}
       <div class="pcard__foot">
         <button class="btn btn--azure btn--sm js-fam" type="button" data-fam="${escapeAttr(f.cat + "|" + f.img)}">
@@ -305,22 +517,329 @@ function familyCard(f) {
   </article>`;
 }
 
+const SECTION_PHOTOS = {
+  "entretien": [
+    [
+      "ngf-hydromar-seau.jpg",
+      "Hydromar en seau"
+    ],
+    [
+      "ngf-hydromar-bidon.jpg",
+      "Hydromar en bidon"
+    ],
+    [
+      "ngf-hydromar-sacs.jpg",
+      "Hydromar en sacs"
+    ],
+    [
+      "ngf-ferronet-bouteille.jpg",
+      "Ferronet en bouteille"
+    ]
+  ],
+  "manutention": [
+    [
+      "ngf-bac-vert-angle.jpg",
+      "Bac de manutention vert"
+    ],
+    [
+      "ngf-bacs-verts-gerbes.jpg",
+      "Bacs gerbés"
+    ],
+    [
+      "ngf-palette-verte-ajouree.jpg",
+      "Palette ajourée"
+    ],
+    [
+      "ngf-palette-bleue-pleine.jpg",
+      "Palette à plateau plein"
+    ],
+    [
+      "ngf-bac-isotherme-vert.jpg",
+      "Conteneur isotherme"
+    ],
+    [
+      "ngf-caisse-palette-sur-semelle.jpg",
+      "Caisse-palette sur semelle"
+    ]
+  ],
+  "emballage": [
+    [
+      "ngf-imprimante-professionnelle.jpg",
+      "Imprimante professionnelle en service"
+    ],
+    [
+      "ngf-ruban-transparent.jpg",
+      "Ruban adhésif transparent"
+    ],
+    [
+      "ngf-film-etirable-palette.jpg",
+      "Film étirable pour palettisation"
+    ],
+    [
+      "ngf-rouleaux-feuillard.jpg",
+      "Rouleaux de feuillard"
+    ]
+  ],
+  "epi": [
+    [
+      "ngf-lunettes-masque.jpg",
+      "Lunettes de protection"
+    ],
+    [
+      "ngf-assortiment-epi.jpg",
+      "Équipements de protection individuelle"
+    ],
+    [
+      "ngf-gants-rouges.jpg",
+      "Gants de protection rouges"
+    ],
+    [
+      "ngf-gants-jaunes.jpg",
+      "Gants de protection jaunes"
+    ],
+    [
+      "ngf-sabots-noir-blanc.jpg",
+      "Sabots noirs et blancs"
+    ],
+    [
+      "ngf-combinaison-bleue.jpg",
+      "Combinaison de travail"
+    ],
+    [
+      "ngf-tablier-vert.jpg",
+      "Tablier de protection vert"
+    ]
+  ],
+  "securite-mer": [
+    [
+      "ngf-gilet-flottabilite-orange.jpg",
+      "Gilet de sauvetage orange"
+    ],
+    [
+      "ngf-gilet-gonflable-jaune.jpg",
+      "Gilet gonflable jaune"
+    ],
+    [
+      "ngf-gilet-gonflable-orange.jpg",
+      "Gilet gonflable orange"
+    ],
+    [
+      "ngf-gilet-boucles.jpg",
+      "Gilet de sauvetage à boucles"
+    ],
+    [
+      "ngf-gilet-reflechissant.jpg",
+      "Gilet avec bandes réfléchissantes"
+    ],
+    [
+      "ngf-sac-signaux-marins.jpg",
+      "Sac de signaux marins"
+    ]
+  ],
+  "materiel-levage": [
+    [
+      "ngf-cosse-coeur-levage.jpg",
+      "Cosse-cœur"
+    ],
+    [
+      "ngf-cosses-renforcees.jpg",
+      "Cosses renforcées"
+    ],
+    [
+      "ngf-emerillon-chape.jpg",
+      "Émerillon à chape"
+    ],
+    [
+      "ngf-emerillon-jaune.jpg",
+      "Émerillon jaune"
+    ],
+    [
+      "ngf-crochets-tournants.jpg",
+      "Crochets tournants"
+    ],
+    [
+      "ngf-maillon-rapide-ovale.jpg",
+      "Maillon rapide ovale"
+    ],
+    [
+      "ngf-maillon-rapide-triangulaire.jpg",
+      "Maillon rapide triangulaire"
+    ],
+    [
+      "ngf-elingue-acier-boucle.jpg",
+      "Élingue en câble avec boucle"
+    ],
+    [
+      "ngf-cable-structure.jpg",
+      "Construction d’un câble"
+    ],
+    [
+      "ngf-chaines-atelier.jpg",
+      "Chaînes de gros diamètre"
+    ]
+  ],
+  "amarres": [
+    [
+      "ngf-aussiere-tressee.jpg",
+      "Aussière tressée"
+    ],
+    [
+      "ngf-aussiere-mixte.jpg",
+      "Aussière mixte"
+    ],
+    [
+      "ngf-aussiere-toronnee.jpg",
+      "Aussière toronnée"
+    ],
+    [
+      "ngf-couronne-cordage.jpg",
+      "Cordage en couronne"
+    ]
+  ],
+  "chaluts": [
+    [
+      "ngf-filet-montage-naberan.jpg",
+      "Montage d’un filet Naberan"
+    ],
+    [
+      "ngf-filet-flotteurs.jpg",
+      "Filet équipé de flotteurs"
+    ],
+    [
+      "ngf-chalut-en-mer.jpg",
+      "Chalut en mer"
+    ],
+    [
+      "ngf-filet-flotteurs-blancs.jpg",
+      "Filet avec flotteurs blancs"
+    ],
+    [
+      "ngf-filets-couleurs.jpg",
+      "Filets et fils de plusieurs couleurs"
+    ],
+    [
+      "ngf-ramendage-filet.jpg",
+      "Ramendage d’un filet"
+    ],
+    [
+      "ngf-maille-chalut.jpg",
+      "Détail du maillage"
+    ],
+    [
+      "ngf-nappe-filet-naberan.jpg",
+      "Nappe de filet vert"
+    ],
+    [
+      "ngf-maille-filet-jaune.jpg",
+      "Mailles d’un filet jaune"
+    ],
+    [
+      "ngf-filet-vert-installe.jpg",
+      "Filet vert déployé"
+    ]
+  ],
+  "lubrifiants": [
+    [
+      "ngf-hafa-gamme-engins.jpg",
+      "Lubrifiants pour engins"
+    ],
+    [
+      "ngf-hafa-seaway-gamme.jpg",
+      "Gamme nautique HAFA Seaway"
+    ]
+  ],
+  "filtres-hifi": [
+    [
+      "ngf-hifi-cartouches-longues.jpg",
+      "Cartouches HIFI FILTER"
+    ],
+    [
+      "ngf-hifi-cartouches-joints.jpg",
+      "Cartouches et joints HIFI FILTER"
+    ],
+    [
+      "ngf-hifi-filtration-assortiment.jpg",
+      "Assortiment de filtres HIFI"
+    ]
+  ],
+  "quincaillerie-marine": [
+    [
+      "ngf-raccords-filetes.jpg",
+      "Assortiment de raccords filetés"
+    ],
+    [
+      "ngf-pompe-atelier.jpg",
+      "Pompe en atelier"
+    ],
+    [
+      "ngf-vannes-parc.jpg",
+      "Vannes à brides"
+    ],
+    [
+      "ngf-manometres-pression.jpg",
+      "Manomètres"
+    ],
+    [
+      "ngf-quincaillerie-assortiment.jpg",
+      "Raccords et accessoires"
+    ]
+  ]
+};
+
+function productCards(products, searching = false) {
+  if (searching) return products.map(card).join("");
+  return grouper(products).map((entry) => entry.type === "famille" ? familyCard(entry) : card(entry.p)).join("");
+}
+
+function sectionPhotos(details, photos) {
+  details.hidden = !photos?.length;
+  details.innerHTML = details.hidden ? "" : `<summary>Découvrir le rayon en photos</summary>
+    <div class="section-photos__grid">${photos.map(([src, label]) => {
+      const url = `../assets/img/products/${escapeAttr(src)}`;
+      return `<figure><a href="${url}" target="_blank" rel="noopener" aria-label="Agrandir — ${escapeAttr(label)}"><img src="${url}" alt="" loading="lazy" decoding="async" width="400" height="300"></a><figcaption>${escapeHtml(label)}</figcaption></figure>`;
+    }).join("")}</div>`;
+}
+
 function render() {
+  if (productRef !== null) {
+    const add = $(".js-add", productPage);
+    if (add) {
+      const quantity = state.cart[selectedProduct.ref] || 0;
+      add.textContent = quantity ? `Dans ma demande (${quantity})` : "Ajouter à ma demande";
+    }
+    return;
+  }
+  const slug = location.hash.slice(1);
+  const overview = (!slug || slug === "rayons" || departmentTarget(slug)) &&
+    state.cat === "all" && !state.query.trim();
+  departments.hidden = !overview;
+  $("#shop-back").hidden = overview;
+  $(".shop-tools").classList.toggle("shop-tools--overview", overview);
+  $(".shop-body").hidden = overview;
+  if (overview) {
+    const productsByDepartment = new Map(SHOP_SECTIONS.map(([id]) => [id, []]));
+    for (const product of PRODUCTS) productsByDepartment.get(sectionOf(product)).push(product);
+    for (const departmentGrid of departmentGrids) {
+      departmentGrid.innerHTML = productCards(productsByDepartment.get(departmentGrid.dataset.department));
+    }
+    grid.replaceChildren();
+    if (famOuverte) renderFamille(famOuverte);
+    return;
+  }
+
+  for (const departmentGrid of departmentGrids) departmentGrid.replaceChildren();
+  sectionTitle.textContent = SECTION_LABELS.get(state.cat) || (state.query.trim() ? "Résultats de recherche" : "Tous les produits");
   const list = visibleProducts();
-  // Pendant une recherche on ne regroupe pas : on cherche un modèle précis,
-  // pas une famille. Les fiches sortent donc à plat.
-  const entrees = state.query.trim() ? list.map((p) => ({ type: "produit", p })) : grouper(list);
+  const photos = !state.query.trim() && subcategorySelect.value === "all"
+    ? SECTION_PHOTOS[state.cat] : undefined;
+  sectionPhotos($("#section-photos"), photos);
+  grid.innerHTML = productCards(list, Boolean(state.query.trim()));
 
-  grid.innerHTML = entrees
-    .map((e) => (e.type === "famille" ? familyCard(e) : card(e.p)))
-    .join("");
-
-  const nFam = entrees.filter((e) => e.type === "famille").length;
-  countEl.textContent =
-    list.length === 0
-      ? "Aucun produit"
-      : `${list.length} produit${list.length > 1 ? "s" : ""}` +
-        (nFam ? ` · ${nFam} famille${nFam > 1 ? "s" : ""}` : "");
+  countEl.textContent = list.length
+    ? `${list.length} produit${list.length > 1 ? "s" : ""}`
+    : "Aucun produit";
+  if (epiBanner) epiBanner.hidden = state.cat !== "epi" || !list.length;
+  resetFilters.hidden = !state.query && state.cat === "all" && state.sort === "default";
   emptyEl.hidden = list.length > 0;
   grid.hidden = list.length === 0;
 
@@ -379,6 +898,7 @@ function renderFamille(cle) {
   $("[data-fam-list]", famOverlay).innerHTML = f.items
     .map((p) => {
       const q = state.cart[p.ref] || 0;
+      const presentation = productPresentation(p);
       // Modèle tarifé (moteurs) : on garde son prix, son bouton Commander et sa
       // fiche technique, comme sur la carte individuelle.
       let action;
@@ -388,21 +908,27 @@ function renderFamille(cle) {
           <div class="fam-item__buy">
             <div class="fam-item__price">${escapeHtml(p.price)} <span>FCFA</span></div>
             <button class="btn btn--azure btn--sm" type="button" data-commander="${cmd}">Commander</button>
-            ${p.fiche ? `<a class="fam-item__fiche" href="${escapeAttr(mainSiteURL(p.fiche))}">Fiche technique</a>` : ""}
+            ${presentation.documentation}
           </div>`;
       } else {
         action = `
-          <button class="btn btn--azure btn--sm js-add" type="button" data-ref="${escapeAttr(p.ref)}">
-            ${q ? `Dans ma demande (${q})` : "Ajouter à ma demande"}
-          </button>`;
+          <div class="fam-item__buy">
+            <button class="btn btn--azure btn--sm js-add" type="button" data-ref="${escapeAttr(p.ref)}">
+              ${q ? `Dans ma demande (${q})` : "Ajouter à ma demande"}
+            </button>
+            ${presentation.documentation}
+          </div>`;
       }
       return `
       <li class="fam-item${q ? " is-in" : ""}">
         <div class="fam-item__id">
-          <strong>${escapeHtml(p.name)}</strong>
+          <strong><a href="${productLink(p)}">${escapeHtml(p.name)}</a></strong>
           <span class="mono">${escapeHtml(p.ref)}</span>
         </div>
-        <p class="fam-item__desc">${escapeHtml(p.desc)}</p>
+        <div class="fam-item__desc">
+          <p>${presentation.description}</p>
+          ${presentation.details}
+        </div>
         ${action}
       </li>`;
     })
@@ -484,14 +1010,25 @@ function renderCart() {
     )
     .join("");
 
-  if (devisField) devisField.value = cartText();
+  if (devisField) devisField.value = cartPayload();
 }
 
 /* Liste lisible des articles, pour l'e-mail et WhatsApp */
-function cartText() {
-  return cartEntries()
-    .map(({ p, qty }) => `${qty} × ${p.name} (réf. ${p.ref})`)
-    .join("\n");
+function productImageURL(p) {
+  if (!p.img) return "";
+  const filename = String(p.img).split("\\").pop().split("/").pop();
+  return `https://shop.ngf-groupe.com/assets/img/products/${encodeURIComponent(filename)}`;
+}
+
+/* Données produits transmises au formulaire : la photo accompagne chaque fiche. */
+function cartPayload() {
+  return JSON.stringify(cartEntries().map(({ p, qty }) => ({
+    ref: p.ref,
+    name: p.name,
+    desc: p.desc || "",
+    qty,
+    img: p.img || "",
+  })));
 }
 
 /* Le bouton peut être dans la grille ou dans la modale famille : on cherche
@@ -512,7 +1049,13 @@ function whatsappHref() {
     "Bonjour Groupe NGF,",
     "",
     "DEMANDE DE DEVIS. J'aimerais recevoir vos prix pour :",
-    ...entries.map(({ p, qty }) => `• ${qty} × ${p.name} (réf. ${p.ref})`),
+    ...entries.map(({ p, qty }) => {
+      const lignes = [`• ${qty} × ${p.name} (réf. ${p.ref})`];
+      if (p.desc) lignes.push(`  ${p.desc}`);
+      const photo = productImageURL(p);
+      if (photo) lignes.push(`  Photo : ${photo}`);
+      return lignes.join("\n");
+    }),
     "",
     "Merci de me confirmer prix et disponibilités.",
   ].join("\n");
@@ -561,12 +1104,24 @@ function syncHeaderHeight() {
 
 /* ---------- Câblage ------------------------------------------------------ */
 syncHeaderHeight();
-buildFilters();
-applyHash();
+if (productRef !== null) {
+  showProductPage(selectedProduct);
+  render();
+} else {
+  $$("[data-photos]", departments).forEach((details) => sectionPhotos(details, SECTION_PHOTOS[details.dataset.photos]));
+  buildFilters();
+  applyHash();
+  window.addEventListener("hashchange", applyHash);
+}
 renderCart();
-window.addEventListener("hashchange", applyHash);
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  state.cart = loadCart();
+  renderCart();
+  render();
+});
 
-grid.addEventListener("click", (e) => {
+function handleProductClick(e) {
   const fam = e.target.closest(".js-fam");
   if (fam) {
     openFamille(fam.dataset.fam);
@@ -574,7 +1129,11 @@ grid.addEventListener("click", (e) => {
   }
   const add = e.target.closest(".js-add");
   if (add) addToCart(add.dataset.ref);
-});
+}
+
+grid.addEventListener("click", handleProductClick);
+departments.addEventListener("click", handleProductClick);
+productPage.addEventListener("click", handleProductClick);
 
 cartLines.addEventListener("click", (e) => {
   const ref = e.target.closest("[data-ref]")?.dataset.ref;
@@ -620,7 +1179,7 @@ $("#cart-devis-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     return;
   }
-  devisField.value = cartText();
+  devisField.value = cartPayload();
 });
 
 /* Retour de devis-produits.php (?devis=ok|err) */
