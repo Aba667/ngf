@@ -828,7 +828,6 @@ const catalogueProduits = {
         { nom: "Couteau Boucher Fibrox Noir (18 cm)", reference: "5.7403.18", prix: "20 000 FCFA", image: "photos/5718.JPEG", description: "Couteau de boucher professionnel à lame large de 18 cm, idéal pour parer, dépecer et trancher avec puissance." },
         { nom: "Couteau Boucher Fibrox Noir (20 cm)", reference: "5.7403.20", prix: "22 000 FCFA", image: "photos/5720.JPEG", description: "Couteau de boucher professionnel à lame de 20 cm, parfait équilibre entre précision et puissance pour la découpe des grosses pièces." },
         { nom: "Couteau Boucher Fibrox Noir (25 cm)", reference: "5.7403.25", prix: "25 000 FCFA", image: "photos/5725.JPEG", description: "Couteau de boucher à grande lame de 25 cm, conçu pour dépecer et trancher les pièces les plus volumineuses." },
-        { nom: "Couteau à Volaille Nylon Noir", reference: "5.5103.10", prix: "13 000 FCFA", image: "photos/5510.JPEG", description: "Couteau à volaille robuste à manche nylon, idéal pour désosser et découper la volaille." },
         {
             nom: "Couperet de Cuisine",
             reference: "5.4003.18",
@@ -864,6 +863,23 @@ const catalogueProduits = {
     ],
     couteaux_cuisine: [
         {
+            "nom": "Coffret Swiss Classic de couteaux d’office, 6 pièces",
+            "reference": "5.1111.6",
+            "prix": "13 000 FCFA",
+            "image": "photos/5.1111.6-coffret.jpg",
+            "images": [
+                "photos/5.1111.6-coffret.jpg",
+                "photos/5.1111.6-detail.jpg"
+            ],
+            "description": "Le couteau d’office est l’outil indispensable de toute cuisine. Prêt à relever les défis culinaires les plus minutieux, ce petit couteau utilitaire s’acquitte avec précision et agilité d’une multitude de tâches : épépiner un piment jalapeño, déveiner des crevettes, peler un kumquat ou hacher de l’ail. Avec ce coffret Swiss Classic de 6 pièces, trouvez l’outil idéal pour chaque préparation.",
+            "caracteristiques": [
+                "Coffret de 6 pièces",
+                "Couteaux d’office à lames ondulées et à lames droites",
+                "Manches rouges",
+                "Idéal pour les préparations culinaires de précision"
+            ]
+        },
+        {
             nom: "Swiss Classic, Couteau d'Office au Tranchant Denté",
             reference: "6.7832",
             prix: "1 000 FCFA",
@@ -887,6 +903,35 @@ const catalogueProduits = {
         },
         { nom: "Swiss Classic, Couteau d'Office 10 cm Lisse", reference: "6.7704.C1", prix: "3 500 FCFA", image: "photos/67C1.JPEG", description: "Couteau d'office polyvalent à lame lisse de 10 cm, idéal pour éplucher, parer et trancher au quotidien." },
         { nom: "Swiss Classic, Couteau d'Office 10 cm", reference: "6.7705.C1", prix: "1 000 FCFA", prixNote: "Les 7 pour 5 000 FCFA", image: "photos/675C1.JPEG", description: "Couteau d'office Swiss Classic de 10 cm, maniable et précis pour tous les petits travaux de cuisine." },
+        {
+            nom: "Couteau d’office Fibrox, 10 cm",
+            reference: "5.5103.10BK",
+            prix: "11 000 F CFA",
+            images: [
+                "photos/fibrox-office-5510310bk.jpg",
+                "photos/5510.JPEG"
+            ],
+            description: "Sa lame courte et affûtée permet d’éplucher, de parer et de tailler les fruits et légumes avec précision. Son manche antidérapant offre une bonne prise en main.",
+            caracteristiques: [
+                "Lame lisse de 10 cm",
+                "Manche noir antidérapant",
+                "Fabriqué en Suisse",
+                "Compatible lave-vaisselle"
+            ]
+        },
+        {
+            nom: "Couteau à fileter Fibrox, 20 cm",
+            reference: "5.3763.20",
+            prix: "13 700 F CFA",
+            image: "photos/fibrox-fileter-5376320.jpg",
+            description: "Sa lame longue, étroite et flexible épouse les contours du poisson pour lever des filets nets. Son manche antidérapant facilite les gestes précis.",
+            caracteristiques: [
+                "Lame flexible de 20 cm",
+                "Manche noir antidérapant",
+                "Fabriqué en Suisse",
+                "Compatible lave-vaisselle"
+            ]
+        },
         { nom: "Couteau à Décorer", reference: "7.6054.3", prix: "Prix sur demande", image: "photos/7.6054.3.jpg", description: "Couteau à décorer à denture plate de 4 mm, lame de 8,5 cm. Idéal pour la présentation des fruits et légumes." },
         { nom: "Couteau à Décorer Forgé", reference: "7.6052 / 7.6053.3", prix: "Prix sur demande", image: "photos/7.6053.3.jpg", description: "Couteau à décorer forgé à denture profonde de 5 mm, lame de 11 cm. Manche bois lamellé (7.6052) ou synthétique sans rivets (7.6053.3)." },
         { nom: "Couteau à Huîtres, Manche Bois", reference: "7.6391 / 7.6392", prix: "Prix sur demande", image: "photos/7.6391.jpg", description: "Couteau à huîtres avec garde de protection. Manche en bois lamellé (7.6391) ou synthétique noir (7.6392)." },
@@ -951,6 +996,19 @@ const catalogueProduits = {
                         "Pour les réceptions et les cadeaux d’entreprise"
             ]
 },
+        {
+            nom: "Ménagère Swiss Modern noire, 12 pièces",
+            reference: "6.9093.11W.12",
+            prix: "Prix à la demande",
+            image: "photos/swiss-modern-noir-12-pieces.jpg",
+            description: "Ce coffret pour six convives réunit six fourchettes et six couteaux de table à lame dentelée. Les couverts sont en acier inoxydable et dotés de manches synthétiques noirs.",
+            caracteristiques: [
+                "6 couteaux de table et 6 fourchettes",
+                "Lames dentelées de 11 cm",
+                "Manches synthétiques noirs",
+                "Compatible lave-vaisselle"
+            ]
+        },
         {
             "nom": "Victorinox Swiss Modern, Ensemble de Table 24 Pièces Noir",
             "reference": "6.9093.12W.24",
@@ -1039,23 +1097,6 @@ const catalogueProduits = {
             ]
         },
         {
-            nom: "Ciseaux de Cuisine Victorinox",
-            reference: "7.6363",
-            prix: "7 000 FCFA",
-            images: [
-                "photos/ciseaux-cuisine.jpg",
-                "photos/ciseaux-cuisine-noir.jpg"
-            ],
-            description: "L'allié indispensable de votre cuisine. Robustes, précis et confortables, les ciseaux de cuisine Victorinox facilitent toutes vos découpes au quotidien grâce à leur qualité suisse reconnue dans le monde entier.",
-            caracteristiques: [
-                "Acier inoxydable de haute qualité",
-                "Coupe nette et précise",
-                "Prise en main confortable",
-                "Robustes et durables",
-                "Swiss Made 🇨🇭"
-            ]
-        },
-        {
             nom: "Tire-Bouchon avec Coupe-Capsule Intégré",
             reference: "7.6903",
             prix: "8 000 FCFA",
@@ -1076,7 +1117,61 @@ const catalogueProduits = {
             ],
             dimensions: "Spirale sans fin · Coupe-capsule intégré · Ouverture sans effort"
         },
-        { nom: "Ciseaux de Cuisine «Professional» Forgés", reference: "7.6376", prix: "Prix sur demande", image: "photos/7.6376.jpg", description: "Ciseaux de cuisine multi-usages forgés à chaud, entièrement en inox. Longueur totale 19,5 cm." },
+        {
+            "nom": "Ciseaux multi-usages équipés de branches ergonomiques et de lames très aiguisées en acier inoxydable",
+            "reference": "7.6376",
+            "prix": "7 000 FCFA",
+            "images": [
+                "photos/7.6376-multi-usages-1.jpg",
+                "photos/7.6376-multi-usages-2.jpg"
+            ],
+            "description": "Surpassez-vous en cuisine grâce à nos ciseaux multi-usages avec lesquels vous pourrez accomplir de nombreuses tâches, telles que hacher des fines herbes et des épices, couper de la pâte, retirer des racines et bien plus encore. Pourvus de branches ergonomiques et de lames ajustables très aiguisées en acier inoxydable, ces ciseaux se désassemblent en un clin d’œil et se nettoient avec la plus grande facilité. Un outil intégré permet d’ouvrir les bouteilles à bouchon à vis et de casser les noix proprement. Chaque article est assorti d’une garantie à vie."
+        },
+        {
+            "nom": "Ciseaux à lames en acier inoxydable et poignées synthétiques",
+            "reference": "8.0908.21",
+            "prix": "Prix sur demande",
+            "images": [
+                "photos/8.0908.21-ciseaux-maison-1.jpg",
+                "photos/8.0908.21-ciseaux-maison-2.jpg"
+            ],
+            "description": "Outil indispensable dans toute maison, une paire de ciseaux se doit d'être fiable, précise, pratique et durable. C'est pourquoi nous avons intégré toutes ces qualités à nos ciseaux pour la maison et les professionnels, les rendant aussi performants au travail qu'à la maison. Dotés de lames en acier inoxydable d'une dureté exceptionnelle et de poignées en matière synthétique, ces ciseaux simples, pratiques et ergonomiques sont de véritables outils polyvalents."
+        },
+        {
+            "nom": "Ciseaux de tailleur, 12 cm",
+            "reference": "8.1119.26",
+            "prix": "Prix sur demande",
+            "images": [
+                "photos/8.1119.26-ciseaux-tailleur-lifestyle.jpg",
+                "photos/8.1119.26-ciseaux-tailleur.jpg"
+            ],
+            "description": "Ciseaux de tailleur à poignée noire polie. Affirmez votre style avec nos ciseaux de tailleur professionnels. Leur manche laqué noir poli est doté d'un long chas. Les lames en acier au carbone, soigneusement fabriquées, sont idéales pour couper même les tissus épais, et leur tension est facilement réglable grâce à une vis. L'outil parfait pour tout artisan. Garantie à vie."
+        },
+        {
+            "nom": "Ciseaux Victorinox à bout pointu, 13 cm",
+            "reference": "0.0903.13",
+            "prix": "7 000 FCFA",
+            "image": "photos/0.0903.13-ciseaux-bout-pointu.jpg",
+            "description": "Ciseaux Victorinox d'une fonctionnalité exceptionnelle. Lames tranchantes en acier inoxydable et poignées ergonomiques en plastique noir. Pour droitiers.",
+            "dimensions": "Longueur totale : 13 cm"
+        },
+        {
+            "nom": "Ciseaux Victorinox à bout rond, 13 cm",
+            "reference": "8.0962.13",
+            "prix": "7 000 FCFA",
+            "image": "photos/8.0962.13-ciseaux-bout-rond.jpg",
+            "description": "Ciseaux Victorinox de 13 cm à bout rond."
+        },
+        {
+            "nom": "Petits ciseaux pour la maison « Italy », 4 cm",
+            "reference": "8.1017.10",
+            "prix": "Prix sur demande",
+            "images": [
+                "photos/8.1017.10-ciseaux-italy-1.jpg",
+                "photos/8.1017.10-ciseaux-italy-2.jpg"
+            ],
+            "description": "Petits ciseaux pour la maison avec des branches synthétiques confortables. Découvrez le plus petit modèle de notre collection « Italy ». Confortables, grâce à leurs branches synthétiques ergonomiques, les ciseaux pour la maison « Italy » sont également équipés de lames très aiguisées en acier inoxydable, l’alliance parfaite pour accomplir une multitude de travaux généraux de découpe. Leurs lames s’ajustent et se désassemblent facilement, et leur design tout en légèreté garantit une manipulation sans effort. Investissez dans un outil conçu pour durer. Chaque article est assorti d’une garantie à vie."
+        },
         { nom: "Cisaille à Volaille «Victorinox»", reference: "7.6343", prix: "Prix sur demande", image: "photos/7.6343.jpg", description: "Cisaille à volaille en inox, longueur totale 25 cm. Ressort spiralé remplaçable (7.6343.11)." },
         { nom: "Cisaille à Volaille «Professional»", reference: "7.6344", prix: "Prix sur demande", image: "photos/7.6344.jpg", description: "Cisaille à volaille professionnelle en inox, longueur totale 25 cm." },
         { nom: "Cisaille à Volaille à Ressort Tampon", reference: "7.6345", prix: "Prix sur demande", image: "photos/7.6345.jpg", description: "Cisaille à volaille tout inox avec ressort tampon, longueur totale 25 cm." },
@@ -1157,41 +1252,6 @@ const catalogueProduits = {
             "prix": "Prix sur demande",
             "image": "photos/7.6076.jpg",
             "description": "Râpe à fromage compacte entièrement en inox."
-        },
-        {
-            "nom": "Aiguille à Brider",
-            "reference": "7.7340 / 7.7342 / 7.7343",
-            "prix": "Prix sur demande",
-            "image": "photos/7.7340.jpg",
-            "description": "Aiguille à brider en inox : droite 18 cm (7.7340), droite 24 cm (7.7342) ou courbée 20 cm (7.7343)."
-        },
-        {
-            "nom": "Aiguille à Larder",
-            "reference": "7.7347 / 7.7348",
-            "prix": "Prix sur demande",
-            "image": "photos/7.7347.jpg",
-            "description": "Aiguille à larder courbée en inox : 16 cm (7.7347) ou 24 cm (7.7348)."
-        },
-        {
-            "nom": "Set de 10 Douilles Unies",
-            "reference": "7.6700",
-            "prix": "Prix sur demande",
-            "image": "photos/7.6700.jpg",
-            "description": "Set de 10 douilles à pâtisserie unies en inox, tailles assorties."
-        },
-        {
-            "nom": "Set de 10 Douilles à Décorer",
-            "reference": "7.6750",
-            "prix": "Prix sur demande",
-            "image": "photos/7.6750.jpg",
-            "description": "Set de 10 douilles cannelées en inox pour la décoration, tailles assorties."
-        },
-        {
-            "nom": "Poche à Douille 43 cm",
-            "reference": "7.6760",
-            "prix": "Prix sur demande",
-            "image": "photos/7.6760.jpg",
-            "description": "Poche à douille de 43 cm en coton enduit de polyuréthane, résistante à l'ébullition."
         },
     ],
     accessoires: [
@@ -1299,97 +1359,6 @@ const catalogueProduits = {
     
         
         // Réintégré depuis l’ancien catalogue, disponibilité à confirmer.
-        {
-            "nom": "Fusil de Ménage Ovale, Manche Hêtre",
-            "reference": "7.8020",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8020.jpg",
-            "description": "Fusil de ménage ovale de 20 cm, taille mi-fine, manche en bois de hêtre."
-        },
-        {
-            "nom": "Fusil de Ménage, Manche Palissandre",
-            "reference": "7.8210",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8210.jpg",
-            "description": "Fusil de ménage rond de 20 cm, taille mi-fine, manche en palissandre."
-        },
-        {
-            "nom": "Fusil de Cuisine Rond 25 cm",
-            "reference": "7.8303",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8303.jpg",
-            "description": "Fusil de cuisine rond de 25 cm, taille mi-fine."
-        },
-        {
-            "nom": "Fusil de Cuisine Diamanté",
-            "reference": "7.8313 / 7.8323",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8323.jpg",
-            "description": "Fusil de cuisine ovale à revêtement diamant : 23 cm (7.8313) ou 26 cm (7.8323)."
-        },
-        {
-            "nom": "Fusil de Cuisine Diamanté 27 cm",
-            "reference": "7.8327",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8327.jpg",
-            "description": "Fusil de cuisine ovale de 27 cm à revêtement diamant."
-        },
-        {
-            "nom": "Fusil de Cuisine, Manche Hêtre 27 cm",
-            "reference": "7.8330 / 7.8340",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8330.jpg",
-            "description": "Fusil de cuisine de 27 cm, taille mi-fine, manche en hêtre. Rond (7.8330) ou ovale (7.8340)."
-        },
-        {
-            "nom": "Fusil de Cuisine 27 cm",
-            "reference": "7.8333 / 7.8343",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8333.jpg",
-            "description": "Fusil de cuisine de 27 cm, taille mi-fine. Rond (7.8333) ou ovale (7.8343)."
-        },
-        {
-            "nom": "Fusil de Cuisine Professionnel 27 cm",
-            "reference": "7.8403",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8403.jpg",
-            "description": "Fusil de cuisine rond de 27 cm, taille mi-fine, avec garde boule. Le même modèle que dans la mallette de chef."
-        },
-        {
-            "nom": "Fusil de Boucher 30 cm",
-            "reference": "7.8413 / 7.8423",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8413.jpg",
-            "description": "Fusil de boucher de 30 cm, taille mi-fine. Rond (7.8413) ou ovale (7.8423)."
-        },
-        {
-            "nom": "Fusil de Boucher Fin 30 cm",
-            "reference": "7.8513 / 7.8523",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8513.jpg",
-            "description": "Fusil de boucher de 30 cm, taille fine. Rond (7.8513) ou ovale (7.8523)."
-        },
-        {
-            "nom": "Fusil de Boucher, Manche Hêtre 30 cm",
-            "reference": "7.8620",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8620.jpg",
-            "description": "Fusil de boucher ovale de 30 cm, taille micro-fine, manche en bois de hêtre."
-        },
-        {
-            "nom": "Fusil de Boucher Micro-Fin 30 cm",
-            "reference": "7.8623",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8623.jpg",
-            "description": "Fusil de boucher ovale de 30 cm, taille micro-fine, manche synthétique."
-        },
-        {
-            "nom": "Aiguiseur Duo Céramique",
-            "reference": "7.8553",
-            "prix": "Prix sur demande",
-            "image": "photos/7.8553.jpg",
-            "description": "Aiguiseur rond à deux disques céramique : bleu grain 360 (dégrossissage) et blanc grain 1000 (finition). 26 cm."
-        },
     ]
 };
 
@@ -1643,7 +1612,7 @@ function escapeHtml(str) {
 
 // Prix « sur demande » (produits du catalogue sans tarif affiché)
 function prixSurDemande(prod) {
-    return !prod.prix || /sur demande/i.test(prod.prix);
+    return !prod.prix || /(?:sur|à la) demande/i.test(prod.prix);
 }
 
 // Prix en nombre, pour le tri. « 15 000 FCFA » → 15000.
@@ -1802,7 +1771,7 @@ function initProductPage() {
             .sort(comparerPrix);
     }
 
-    function afficherProduits(categorie, requete = '') {
+    function afficherProduits(categorie, requete = '', reference = '') {
         clearTimeout(timerAffichage);
         container.innerHTML = '<div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Chargement...</div>';
 
@@ -1831,6 +1800,14 @@ function initProductPage() {
 
             produits.forEach(prod => container.appendChild(creerCarteProduit(prod)));
             animerApparition();
+
+            if (reference) {
+                const produit = produits.find(prod => normaliserRecherche(prod.reference) === reference);
+                if (produit) {
+                    openProductModal(produit);
+                    document.querySelector('.product-modal-close')?.focus({ preventScroll: true });
+                }
+            }
         }, 250);
     }
 
@@ -1880,12 +1857,13 @@ function initProductPage() {
         }
     });
 
-    // Catégorie demandée dans l'URL (ex : produits.html?cat=cuisine), sinon celle par défaut
-    const catParam = new URLSearchParams(window.location.search).get('cat');
+    // Les liens depuis l'accueil peuvent indiquer le rayon et la fiche à ouvrir.
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('cat');
     if (catParam && catalogueProduits[catParam]) {
         boutons.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === catParam));
     }
-    afficherProduits(categorieActive());
+    afficherProduits(categorieActive(), '', normaliserRecherche(params.get('ref')));
 
     boutons.forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -1910,6 +1888,7 @@ function createProductModal() {
     modal.className = 'product-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'product-modal-title');
     modal.innerHTML = `
         <div class="product-modal-box">
             <button class="product-modal-close" aria-label="Fermer">&times;</button>
@@ -1922,7 +1901,7 @@ function createProductModal() {
                 </div>
             </div>
             <div class="product-modal-info">
-                <h3 class="pm-title"></h3>
+                <h3 id="product-modal-title" class="pm-title"></h3>
                 <p class="pm-ref"></p>
                 <p class="pm-desc"></p>
                 <ul class="pm-features"></ul>
