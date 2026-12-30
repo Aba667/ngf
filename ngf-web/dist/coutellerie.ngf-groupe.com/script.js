@@ -901,8 +901,21 @@ const catalogueProduits = {
                 "Fabriqué en Suisse 🇨🇭"
             ]
         },
-        { nom: "Swiss Classic, Couteau d'Office 10 cm Lisse", reference: "6.7704.C1", prix: "3 500 FCFA", image: "photos/67C1.JPEG", description: "Couteau d'office polyvalent à lame lisse de 10 cm, idéal pour éplucher, parer et trancher au quotidien." },
-        { nom: "Swiss Classic, Couteau d'Office 10 cm", reference: "6.7705.C1", prix: "1 000 FCFA", prixNote: "Les 7 pour 5 000 FCFA", image: "photos/675C1.JPEG", description: "Couteau d'office Swiss Classic de 10 cm, maniable et précis pour tous les petits travaux de cuisine." },
+        {
+            "nom": "Lot de 7 couteaux de table dentés Swiss Classic",
+            "prix": "5 000 FCFA",
+            "image": "photos/swiss-classic-lot-couteaux-dentes.jpg",
+            "description": "Lot de sept couteaux de table Victorinox Swiss Classic à lame dentée. La photo illustre les coloris."
+        },
+        {
+            "nom": "Couteau d’office Swiss Classic vert, 10 cm",
+            "reference": "6.7704.C1",
+            "prix": "4 000 FCFA",
+            "image": "photos/victorinox-6-7704-c1-vert.jpg",
+            "description": "Couteau d'office polyvalent à lame lisse de 10 cm, idéal pour éplucher, parer et trancher au quotidien."
+        },
+        {"nom": "Couteau d’office Swiss Classic bleu, 8 cm", "reference": "6.7602.C1", "prix": "3 300 FCFA", "image": "photos/victorinox-6-7602-c1.jpg", "description": "Lame lisse à bout pointu pour préparer et éplucher fruits et légumes."},
+        {"nom": "Couteau d’office Swiss Classic noir, 8 cm", "reference": "6.7603", "prix": "3 300 FCFA", "image": "photos/victorinox-6-7603.jpg", "description": "Lame lisse à bout pointu et manche noir pour les préparations de précision."},
         {
             nom: "Couteau d’office Fibrox, 10 cm",
             reference: "5.5103.10BK",
