@@ -1278,6 +1278,7 @@ const catalogueProduits = {
         },
         {
             nom: "Étui-ceinture cuir marron",
+            reference: "4.0545",
             prix: "15 000 FCFA",
             image: "photos/etui-ceinture-cuir-marron.jpg",
             description: "L’étui-ceinture Victorinox est le parfait complément de votre couteau suisse. C’est le moyen le plus pratique de transporter et de protéger votre couteau tout en le gardant à portée de main. Ainsi, vous serez toujours paré pour relever les défis du quotidien. Mettez donc votre ceinture et soyez prêt à jouer les héros.",
@@ -1291,6 +1292,7 @@ const catalogueProduits = {
         },
         {
             nom: "Étui-ceinture cuir noir",
+            reference: "4.0521.3",
             prix: "15 000 FCFA",
             image: "photos/etui-ceinture-cuir-noir.jpg",
             description: "L’étui-ceinture Victorinox est le parfait complément de votre couteau suisse. C’est le moyen le plus pratique de transporter et de protéger votre couteau tout en le gardant à portée de main. Ainsi, vous serez toujours paré pour relever les défis du quotidien. Mettez donc votre ceinture et soyez prêt à jouer les héros.",
@@ -1304,6 +1306,7 @@ const catalogueProduits = {
         },
         {
             nom: "Étui-ceinture nylon",
+            reference: "4.0545.3",
             prix: "15 000 FCFA",
             image: "photos/etui-ceinture-nylon.jpg",
             description: "Les outils d’exception ont besoin d’une protection d’exception, comme les couteaux de cuisine et leurs blocs de rangement, ou les boussoles avec leur boîtier résistant à la chaleur, à la neige et à l’humidité. Notre étui-ceinture en Nylon offre un moyen sûr et astucieux de ranger son couteau de poche Victorinox partout où vous partirez en déplacement. Conçu pour protéger parfaitement vos outils préférés, avec rembourrage supplémentaire, sa couleur noire classique avec son rebord gris apporte aussi une touche supplémentaire d’élégance.",
